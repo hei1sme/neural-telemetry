@@ -1,3 +1,5 @@
+![neural-telemetry: a network in which one layer is not learning](docs/cover.png)
+
 # neural-telemetry
 
 **Your loss curve looks fine. Is every layer still learning?**
