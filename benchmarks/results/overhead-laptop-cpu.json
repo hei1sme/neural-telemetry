@@ -1,0 +1,393 @@
+{
+ "machine": "x86_64",
+ "cpu_count": 22,
+ "python": "3.12.3",
+ "torch": "2.16.0+cu132",
+ "device": "cpu",
+ "threads": 4,
+ "gpu": null,
+ "time": [
+  {
+   "model": "mlp",
+   "parameters": 33738,
+   "layers": 4,
+   "rounds": 40,
+   "steps_per_block": 100,
+   "load_average_before": [
+    4.43115234375,
+    5.5927734375,
+    7.1083984375
+   ],
+   "load_average_after": [
+    4.89794921875,
+    5.5986328125,
+    7.06103515625
+   ],
+   "rows": [
+    {
+     "setting": "none",
+     "every": 1,
+     "ms_per_step": 0.4165,
+     "slowdown_percent": 0.0,
+     "slowdown_95": [
+      0.0,
+      0.0
+     ],
+     "extra_ms_per_logged_step": 0.0,
+     "bytes_per_logged_step": null
+    },
+    {
+     "setting": "scalars",
+     "every": 1,
+     "ms_per_step": 0.5114,
+     "slowdown_percent": 22.36,
+     "slowdown_95": [
+      19.16,
+      25.71
+     ],
+     "extra_ms_per_logged_step": 0.096,
+     "bytes_per_logged_step": 120
+    },
+    {
+     "setting": "scalars",
+     "every": 10,
+     "ms_per_step": 0.4318,
+     "slowdown_percent": 3.91,
+     "slowdown_95": [
+      0.76,
+      7.55
+     ],
+     "extra_ms_per_logged_step": 0.167,
+     "bytes_per_logged_step": 120
+    },
+    {
+     "setting": "layers",
+     "every": 1,
+     "ms_per_step": 0.7314,
+     "slowdown_percent": 77.62,
+     "slowdown_95": [
+      72.94,
+      81.92
+     ],
+     "extra_ms_per_logged_step": 0.317,
+     "bytes_per_logged_step": 815
+    },
+    {
+     "setting": "layers",
+     "every": 10,
+     "ms_per_step": 0.4577,
+     "slowdown_percent": 10.57,
+     "slowdown_95": [
+      6.34,
+      15.63
+     ],
+     "extra_ms_per_logged_step": 0.412,
+     "bytes_per_logged_step": 814
+    },
+    {
+     "setting": "layers+act",
+     "every": 1,
+     "ms_per_step": 0.9255,
+     "slowdown_percent": 127.39,
+     "slowdown_95": [
+      118.78,
+      131.4
+     ],
+     "extra_ms_per_logged_step": 0.516,
+     "bytes_per_logged_step": 1116
+    },
+    {
+     "setting": "layers+act",
+     "every": 10,
+     "ms_per_step": 0.5077,
+     "slowdown_percent": 22.27,
+     "slowdown_95": [
+      19.56,
+      26.13
+     ],
+     "extra_ms_per_logged_step": 0.909,
+     "bytes_per_logged_step": 1117
+    },
+    {
+     "setting": "tensorboard",
+     "every": 1,
+     "ms_per_step": 2.6265,
+     "slowdown_percent": 535.29,
+     "slowdown_95": [
+      519.35,
+      560.66
+     ],
+     "extra_ms_per_logged_step": 2.2,
+     "bytes_per_logged_step": 1042
+    },
+    {
+     "setting": "tensorboard",
+     "every": 10,
+     "ms_per_step": 0.6837,
+     "slowdown_percent": 65.01,
+     "slowdown_95": [
+      60.93,
+      70.21
+     ],
+     "extra_ms_per_logged_step": 2.691,
+     "bytes_per_logged_step": 1040
+    }
+   ]
+  },
+  {
+   "model": "cnn",
+   "parameters": 188234,
+   "layers": 5,
+   "rounds": 40,
+   "steps_per_block": 20,
+   "load_average_before": [
+    4.89794921875,
+    5.5986328125,
+    7.06103515625
+   ],
+   "load_average_after": [
+    5.33935546875,
+    5.58740234375,
+    6.97802734375
+   ],
+   "rows": [
+    {
+     "setting": "none",
+     "every": 1,
+     "ms_per_step": 5.9519,
+     "slowdown_percent": 0.0,
+     "slowdown_95": [
+      0.0,
+      0.0
+     ],
+     "extra_ms_per_logged_step": 0.0,
+     "bytes_per_logged_step": null
+    },
+    {
+     "setting": "scalars",
+     "every": 1,
+     "ms_per_step": 6.3991,
+     "slowdown_percent": 4.99,
+     "slowdown_95": [
+      -0.82,
+      9.22
+     ],
+     "extra_ms_per_logged_step": 0.286,
+     "bytes_per_logged_step": 118
+    },
+    {
+     "setting": "scalars",
+     "every": 10,
+     "ms_per_step": 6.0873,
+     "slowdown_percent": 1.02,
+     "slowdown_95": [
+      -3.37,
+      3.73
+     ],
+     "extra_ms_per_logged_step": 0.641,
+     "bytes_per_logged_step": 118
+    },
+    {
+     "setting": "layers",
+     "every": 1,
+     "ms_per_step": 6.8337,
+     "slowdown_percent": 12.39,
+     "slowdown_95": [
+      9.09,
+      17.12
+     ],
+     "extra_ms_per_logged_step": 0.707,
+     "bytes_per_logged_step": 984
+    },
+    {
+     "setting": "layers",
+     "every": 10,
+     "ms_per_step": 6.1026,
+     "slowdown_percent": 2.89,
+     "slowdown_95": [
+      -2.19,
+      7.47
+     ],
+     "extra_ms_per_logged_step": 1.569,
+     "bytes_per_logged_step": 983
+    },
+    {
+     "setting": "layers+act",
+     "every": 1,
+     "ms_per_step": 7.5699,
+     "slowdown_percent": 25.55,
+     "slowdown_95": [
+      19.43,
+      33.34
+     ],
+     "extra_ms_per_logged_step": 1.532,
+     "bytes_per_logged_step": 1371
+    },
+    {
+     "setting": "layers+act",
+     "every": 10,
+     "ms_per_step": 6.4128,
+     "slowdown_percent": 6.04,
+     "slowdown_95": [
+      2.35,
+      7.9
+     ],
+     "extra_ms_per_logged_step": 3.341,
+     "bytes_per_logged_step": 1372
+    },
+    {
+     "setting": "tensorboard",
+     "every": 1,
+     "ms_per_step": 10.3656,
+     "slowdown_percent": 72.57,
+     "slowdown_95": [
+      57.23,
+      76.03
+     ],
+     "extra_ms_per_logged_step": 4.159,
+     "bytes_per_logged_step": 1283
+    },
+    {
+     "setting": "tensorboard",
+     "every": 10,
+     "ms_per_step": 6.6571,
+     "slowdown_percent": 10.04,
+     "slowdown_95": [
+      7.78,
+      12.06
+     ],
+     "extra_ms_per_logged_step": 6.081,
+     "bytes_per_logged_step": 1284
+    }
+   ]
+  },
+  {
+   "model": "transformer",
+   "parameters": 1727232,
+   "layers": 13,
+   "rounds": 40,
+   "steps_per_block": 10,
+   "load_average_before": [
+    5.31201171875,
+    5.57763671875,
+    6.96728515625
+   ],
+   "load_average_after": [
+    5.11376953125,
+    5.314453125,
+    6.56640625
+   ],
+   "rows": [
+    {
+     "setting": "none",
+     "every": 1,
+     "ms_per_step": 58.3757,
+     "slowdown_percent": 0.0,
+     "slowdown_95": [
+      0.0,
+      0.0
+     ],
+     "extra_ms_per_logged_step": 0.0,
+     "bytes_per_logged_step": null
+    },
+    {
+     "setting": "scalars",
+     "every": 1,
+     "ms_per_step": 56.5198,
+     "slowdown_percent": -6.6,
+     "slowdown_95": [
+      -9.85,
+      1.5
+     ],
+     "extra_ms_per_logged_step": -3.678,
+     "bytes_per_logged_step": 118
+    },
+    {
+     "setting": "scalars",
+     "every": 10,
+     "ms_per_step": 56.578,
+     "slowdown_percent": -3.39,
+     "slowdown_95": [
+      -8.14,
+      4.82
+     ],
+     "extra_ms_per_logged_step": -18.336,
+     "bytes_per_logged_step": 117
+    },
+    {
+     "setting": "layers",
+     "every": 1,
+     "ms_per_step": 58.4005,
+     "slowdown_percent": -0.12,
+     "slowdown_95": [
+      -8.57,
+      9.71
+     ],
+     "extra_ms_per_logged_step": -0.12,
+     "bytes_per_logged_step": 2717
+    },
+    {
+     "setting": "layers",
+     "every": 10,
+     "ms_per_step": 56.7055,
+     "slowdown_percent": -3.39,
+     "slowdown_95": [
+      -12.33,
+      6.95
+     ],
+     "extra_ms_per_logged_step": -16.016,
+     "bytes_per_logged_step": 2717
+    },
+    {
+     "setting": "layers+act",
+     "every": 1,
+     "ms_per_step": 60.86,
+     "slowdown_percent": 1.7,
+     "slowdown_95": [
+      -4.69,
+      12.86
+     ],
+     "extra_ms_per_logged_step": 0.916,
+     "bytes_per_logged_step": 3397
+    },
+    {
+     "setting": "layers+act",
+     "every": 10,
+     "ms_per_step": 57.5456,
+     "slowdown_percent": -6.25,
+     "slowdown_95": [
+      -10.67,
+      10.02
+     ],
+     "extra_ms_per_logged_step": -33.627,
+     "bytes_per_logged_step": 3398
+    },
+    {
+     "setting": "tensorboard",
+     "every": 1,
+     "ms_per_step": 61.1443,
+     "slowdown_percent": 7.98,
+     "slowdown_95": [
+      -0.38,
+      11.41
+     ],
+     "extra_ms_per_logged_step": 4.445,
+     "bytes_per_logged_step": 3336
+    },
+    {
+     "setting": "tensorboard",
+     "every": 10,
+     "ms_per_step": 56.836,
+     "slowdown_percent": -3.93,
+     "slowdown_95": [
+      -11.16,
+      3.26
+     ],
+     "extra_ms_per_logged_step": -22.0,
+     "bytes_per_logged_step": 3328
+    }
+   ]
+  }
+ ],
+ "memory": []
+}

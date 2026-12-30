@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Neural Telemetry</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="workbench">
+    <header class="topbar" aria-label="Instrument status and playback">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 20 20" aria-hidden="true">
+          <path d="M2 14 L6 9 L10 11 L14 5 L18 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+          <circle cx="14" cy="5" r="1.8" fill="currentColor"/>
+        </svg>
+        <h1 class="brand-title">Neural Telemetry</h1>
+        <nav class="tabs" role="tablist" hidden aria-label="Views">
+          <button type="button" role="tab" class="tab" id="tab-run" data-view="run" aria-controls="view-run" aria-selected="true">Run</button>
+          <button type="button" role="tab" class="tab" id="tab-board" data-view="board" aria-controls="view-board" aria-selected="false" tabindex="-1" hidden>Board</button>
+          <button type="button" role="tab" class="tab" id="tab-system" data-view="system" aria-controls="view-system" aria-selected="false" tabindex="-1" hidden>System</button>
+          <button type="button" role="tab" class="tab" id="tab-project" data-view="project" aria-controls="view-project" aria-selected="false" tabindex="-1" hidden>Project</button>
+        </nav>
+      </div>
+
+      <div class="readouts">
+        <span class="status-pill" id="conn-pill" role="status" aria-live="polite">
+          <span class="status-led" aria-hidden="true"></span>
+          <span id="conn-text">Connecting</span>
+        </span>
+        <span class="readout"><span class="readout-k">Step</span><span id="top-step" class="readout-v mono">0</span></span>
+        <span class="readout"><span class="readout-k">Epoch</span><span id="top-epoch" class="readout-v mono">0</span></span>
+        <span class="readout" title="Time since this page was opened"><span class="readout-k">Elapsed</span><span id="top-elapsed" class="readout-v mono">00:00</span></span>
+        <span class="readout" title="Event rate from source timestamps"><span class="readout-k">Rate</span><span id="top-rate" class="readout-v mono">—</span></span>
+      </div>
+
+      <div class="transport">
+        <div class="btn-group" role="group" aria-label="Playback">
+          <button type="button" id="btn-pause" class="btn">Pause</button>
+          <button type="button" id="btn-step" class="btn" title="Advance one step (demo)">Step</button>
+          <button type="button" id="btn-reset" class="btn" title="Restart the demo run">Reset</button>
+        </div>
+        <button type="button" id="btn-theme" class="btn btn-quiet" aria-label="Switch color theme">Dark</button>
+        <button type="button" id="btn-settings" class="btn btn-primary" aria-haspopup="dialog" aria-controls="settings-dialog">Settings</button>
+      </div>
+    </header>
+
+    <div class="view view-run" id="view-run" role="tabpanel" aria-labelledby="tab-run">
+    <section class="run-strip" aria-label="Active run">
+      <div class="run-identity">
+        <div class="run-tags">
+          <span id="source-badge" class="badge badge-ambient">AMBIENT</span>
+          <span id="regime-badge" class="badge" title="Training regime">Run</span>
+          <span id="proxy-badge" class="badge badge-proxy hidden" title="No model internals reported: the network view is illustrative">PROXY</span>
+          <select id="hei-run-select" class="run-select hidden" aria-label="Select hei-research run"></select>
+        </div>
+        <span id="run-name" class="run-name">Waiting for telemetry</span>
+      </div>
+
+      <dl class="kpis" id="run-summary" aria-label="Run metrics at the selected step">
+        <div class="kpi" data-kpi="loss"><dt>Train loss</dt><dd id="kpi-loss" class="mono">—</dd><span class="kpi-delta mono" data-delta></span><canvas class="kpi-spark" aria-hidden="true"></canvas></div>
+        <div class="kpi" data-kpi="val_loss"><dt>Validation loss</dt><dd id="kpi-val-loss" class="mono">—</dd><span class="kpi-delta mono" data-delta></span><canvas class="kpi-spark" aria-hidden="true"></canvas></div>
+        <div class="kpi" data-kpi="metric"><dt id="primary-metric-label">Metric</dt><dd id="kpi-metric" class="mono">—</dd><span class="kpi-delta mono" data-delta></span><canvas class="kpi-spark" aria-hidden="true"></canvas></div>
+        <div class="kpi" data-kpi="grad_norm"><dt>Gradient norm</dt><dd id="kpi-grad" class="mono">—</dd><span class="kpi-delta mono" data-delta></span><canvas class="kpi-spark" aria-hidden="true"></canvas></div>
+      </dl>
+
+      <a class="health-summary" id="health-summary" href="#health-module" data-state="idle">
+        <span class="health-dot" aria-hidden="true"></span>
+        <span class="health-text"><span class="health-title">Run health</span><span id="health-headline">Awaiting samples</span></span>
+      </a>
+    </section>
+
+    <div class="workspace">
+      <aside class="pane pane-left" aria-label="Run inspector">
+        <div class="pane-heading"><h2>Inspector</h2><span class="pane-status mono" id="inspector-step">—</span></div>
+
+        <section class="module" aria-labelledby="hdr-layers">
+          <div class="module-head">
+            <h3 id="hdr-layers" class="module-title">Layers</h3>
+            <span class="module-tag" id="layer-count">—</span>
+          </div>
+          <div id="layer-list" class="layer-list" aria-label="Reported layers"></div>
+          <dl id="layer-detail" class="spec-list layer-detail" hidden>
+            <div class="spec-row"><dt>Output shape</dt><dd id="layer-shape" class="mono">—</dd></div>
+            <div class="spec-row"><dt>Inputs</dt><dd id="layer-inputs">—</dd></div>
+            <div class="spec-row"><dt>Mean activation</dt><dd id="layer-activation" class="mono">—</dd></div>
+            <div class="spec-row"><dt>Gradient norm</dt><dd id="layer-grad" class="mono">—</dd></div>
+            <div class="spec-row"><dt>Weight norm</dt><dd id="layer-weight" class="mono">—</dd></div>
+            <div class="spec-row"><dt title="Units that are zero for every example in the batch">Inactive units</dt><dd id="layer-inactive" class="mono">—</dd></div>
+            <div class="spec-row"><dt>Saturated units</dt><dd id="layer-saturation" class="mono">—</dd></div>
+          </dl>
+        </section>
+
+        <section class="module" aria-labelledby="hdr-system">
+          <div class="module-head">
+            <h3 id="hdr-system" class="module-title">Model &amp; system</h3>
+            <span id="stream-host" class="module-tag mono">127.0.0.1</span>
+          </div>
+          <dl class="spec-list">
+            <div class="spec-row"><dt>Topology</dt><dd id="spec-topology" class="mono">—</dd></div>
+            <div class="spec-row"><dt>Parameters</dt><dd id="spec-params" class="mono">—</dd></div>
+            <div class="spec-row"><dt>Activation</dt><dd id="spec-act">—</dd></div>
+            <div class="spec-row"><dt>Optimizer</dt><dd id="spec-opt">—</dd></div>
+            <div class="spec-row"><dt>Dataset</dt><dd id="spec-dataset">—</dd></div>
+            <div class="spec-row"><dt>Batch size</dt><dd id="spec-batch" class="mono">—</dd></div>
+            <div class="spec-row"><dt>Learning rate</dt><dd id="spec-lr" class="mono">—</dd></div>
+            <div class="spec-row" id="spec-device-row" hidden><dt>Device</dt><dd id="spec-device" class="mono"></dd></div>
+            <div class="spec-row"><dt>Buffer</dt><dd id="spec-buffer" class="mono">0 / 240</dd></div>
+          </dl>
+        </section>
+
+        <section class="module" aria-labelledby="hdr-inputs">
+          <div class="module-head">
+            <h3 id="hdr-inputs" class="module-title">Input vector</h3>
+            <span class="module-tag mono">[−1, +1]</span>
+          </div>
+          <div id="input-probe-list" class="probe-list">
+            <div class="empty-note">Waiting for an input vector</div>
+          </div>
+        </section>
+
+        <section class="module module-controls" id="bench-controls" aria-labelledby="hdr-bench">
+          <div class="module-head">
+            <h3 id="hdr-bench" class="module-title">Demo trainer</h3>
+            <span id="bench-mode-tag" class="module-tag">Interactive</span>
+          </div>
+          <div class="control-block">
+            <span class="control-label" id="lbl-dataset">Dataset</span>
+            <div class="segmented" id="dataset-buttons" role="group" aria-labelledby="lbl-dataset">
+              <button type="button" class="seg-btn" data-dataset="moons">Moons</button>
+              <button type="button" class="seg-btn" data-dataset="spiral">Spiral</button>
+              <button type="button" class="seg-btn" data-dataset="rings">Rings</button>
+              <button type="button" class="seg-btn" data-dataset="xor">XOR</button>
+            </div>
+          </div>
+          <div class="control-block">
+            <div class="control-row">
+              <label for="ctrl-lr" class="control-label">Base learning rate</label>
+              <span id="ctrl-lr-val" class="mono control-val">0.0450</span>
+            </div>
+            <input type="range" id="ctrl-lr" min="0.005" max="0.150" step="0.005" value="0.045">
+          </div>
+          <div class="control-block">
+            <div class="control-row">
+              <label for="ctrl-speed" class="control-label">Step rate</label>
+              <span id="ctrl-speed-val" class="mono control-val">8 Hz</span>
+            </div>
+            <input type="range" id="ctrl-speed" min="2" max="20" step="1" value="8">
+          </div>
+        </section>
+      </aside>
+
+      <main class="pane pane-center" aria-label="Model topology and history">
+        <div class="pane-heading">
+          <h2>Model topology</h2>
+          <div class="pane-tools">
+            <span id="topology-step" class="pane-status mono">—</span>
+            <button type="button" id="btn-focus" class="btn btn-xs" aria-pressed="true">Focus layer</button>
+          </div>
+        </div>
+
+        <section class="stage" id="stage-panel" aria-label="Live network topology">
+          <canvas id="network-canvas" class="stage-canvas" aria-label="Model topology. Use the layer probe below to inspect operators or units by keyboard."></canvas>
+          <div class="stage-hud-top">
+            <span class="hud-chip" id="topology-chip">Awaiting telemetry</span>
+            <span class="hud-chip hud-readout mono" id="hover-readout">Hover a unit or weight</span>
+            <span class="hud-chip" id="camera-chip">Fixed view</span>
+          </div>
+          <div class="stage-hud-bottom">
+            <span class="legend-item"><span class="swatch swatch-pos"></span>Positive</span>
+            <span class="legend-item"><span class="swatch swatch-neg"></span>Negative</span>
+            <span class="legend-item flow-legend">Pulses are illustrative</span>
+            <span class="hud-fps mono" id="fps-readout">60 FPS</span>
+          </div>
+        </section>
+
+        <section class="layer-probe" aria-label="Layer probe">
+          <div class="layer-probe-label">
+            <label class="module-title" for="inspect-layer">Layer probe</label>
+            <span class="module-tag" id="inspect-source">Awaiting telemetry</span>
+          </div>
+          <div class="layer-probe-controls">
+            <select id="inspect-layer" aria-label="Inspect layer"></select>
+            <select id="inspect-unit" aria-label="Inspect unit"></select>
+            <output id="inspect-value" class="mono" aria-label="Selected activation">—</output>
+          </div>
+        </section>
+
+        <section class="timeline" aria-label="History">
+          <div class="timeline-head">
+            <span class="module-title">History</span>
+            <span id="timeline-series" class="module-tag">—</span>
+            <span id="scrubber-readout" class="timeline-readout mono">Live</span>
+            <button type="button" id="btn-live" class="btn btn-xs">Live</button>
+          </div>
+          <div class="timeline-track">
+            <canvas id="timeline-canvas" class="fill-canvas" aria-hidden="true"></canvas>
+            <input type="range" id="history-scrubber" class="timeline-range" min="0" max="0" value="0" aria-label="Scrub recorded telemetry steps">
+          </div>
+        </section>
+
+        <section class="log-strip" aria-label="Telemetry event log">
+          <div class="log-head">
+            <span class="module-title">Event stream</span>
+            <span id="log-count" class="module-tag mono">0 events</span>
+          </div>
+          <div id="event-log" class="log-lines mono" role="log" aria-live="off"></div>
+        </section>
+      </main>
+
+      <aside class="pane pane-right" aria-label="Diagnostics">
+        <div class="pane-heading"><h2>Diagnostics</h2><span class="pane-status mono" id="diagnostic-step">—</span></div>
+
+        <section class="module" id="health-module" aria-labelledby="hdr-health">
+          <div class="module-head">
+            <h3 id="hdr-health" class="module-title">Run health</h3>
+            <span class="module-tag" title="Rules of thumb applied to reported telemetry, not guarantees">Heuristic checks</span>
+          </div>
+          <ul id="health-list" class="health-list">
+            <li class="empty-note">Checks run once samples arrive</li>
+          </ul>
+        </section>
+
+        <section class="module" aria-labelledby="hdr-curves">
+          <div class="module-head">
+            <h3 id="hdr-curves" class="module-title">Run trend</h3>
+            <select id="run-series" aria-label="Run chart series"></select>
+          </div>
+          <div class="chart-tools">
+            <label class="chart-tool" for="trend-smooth">Smoothing <output id="trend-smooth-val" class="mono">0.60</output></label>
+            <input type="range" id="trend-smooth" min="0" max="0.95" step="0.05" value="0.6">
+            <label class="chart-check"><input type="checkbox" id="trend-log"> Log y</label>
+          </div>
+          <div class="canvas-box chart-box">
+            <canvas id="convergence-canvas" class="fill-canvas" aria-label="Run trend by step. Click to inspect that sample."></canvas>
+          </div>
+          <div class="run-readouts">
+            <span>Weight norm <strong id="kpi-wnorm" class="mono">—</strong></span>
+            <span title="Parameter update size relative to weight size; around 1e-3 is a common rule of thumb">Update ratio <strong id="kpi-ratio" class="mono">—</strong></span>
+          </div>
+        </section>
+
+        <section class="module" aria-labelledby="hdr-layer-trends">
+          <div class="module-head">
+            <h3 id="hdr-layer-trends" class="module-title">Layer trends</h3>
+            <span id="chart-layer" class="module-tag">—</span>
+          </div>
+          <div class="trend-label"><span>Gradient norm</span><output id="chart-layer-grad" class="mono">—</output></div>
+          <div class="canvas-box layer-chart-box">
+            <canvas id="layer-grad-canvas" class="fill-canvas" aria-label="Selected layer gradient norm by step"></canvas>
+          </div>
+          <div class="trend-label"><span>Mean activation</span><output id="chart-layer-activation" class="mono">—</output></div>
+          <div class="canvas-box layer-chart-box">
+            <canvas id="layer-activation-canvas" class="fill-canvas" aria-label="Selected layer mean activation by step"></canvas>
+          </div>
+        </section>
+
+        <section id="spatial-module" class="module" aria-labelledby="hdr-plot" hidden>
+          <div class="module-head">
+            <h3 id="hdr-plot" class="module-title">Spatial view</h3>
+            <span id="plot-subtitle" class="module-tag">Decision boundary</span>
+          </div>
+          <div class="canvas-box plot-box">
+            <canvas id="plot-canvas" class="fill-canvas" aria-label="2D spatial telemetry plot"></canvas>
+          </div>
+        </section>
+
+        <section class="module module-split" aria-label="Weight distribution and output confidence">
+          <div class="sub-col">
+            <div class="module-head">
+              <h3 class="module-title">Weights</h3>
+              <span id="weight-scope" class="module-tag">Run</span>
+            </div>
+            <div class="canvas-box hist-box">
+              <canvas id="hist-canvas" class="fill-canvas" aria-label="Signed weight histogram"></canvas>
+            </div>
+          </div>
+          <div class="sub-col">
+            <div class="module-head">
+              <h3 class="module-title">Output confidence</h3>
+            </div>
+            <div id="probs-list" class="probs-list">
+              <div class="empty-note">Waiting for probabilities</div>
+            </div>
+            <div id="entropy-readout" class="diagnostic-readout mono">Entropy —</div>
+            <div id="confusion-readout" class="diagnostic-readout mono">Confusion —</div>
+          </div>
+        </section>
+      </aside>
+    </div>
+    </div>
+
+    <section class="view view-board" id="view-board" role="tabpanel" aria-labelledby="tab-board" hidden>
+      <header class="view-head">
+        <div>
+          <h2 class="view-title">Research board</h2>
+          <p class="view-sub" id="board-sub">hei-research registry, read-only</p>
+        </div>
+        <div class="view-tools">
+          <div class="seg-inline" id="board-mode" role="group" aria-label="Board contents">
+            <button type="button" data-mode="tasks" aria-pressed="true">Tasks</button>
+            <button type="button" data-mode="runs" aria-pressed="false">Runs</button>
+          </div>
+          <label class="tool-field">Group
+            <select id="board-group" aria-label="Filter by compatibility group"><option value="">All groups</option></select>
+          </label>
+          <label class="tool-field">Agent
+            <select id="board-agent" aria-label="Filter by agent">
+              <option value="">All agents</option>
+              <option value="claude-code">Claude Code</option>
+              <option value="codex">Codex</option>
+              <option value="antigravity">Antigravity</option>
+              <option value="none">Unattributed</option>
+            </select>
+          </label>
+          <label class="chart-check"><input type="checkbox" id="board-recent"> Last 7 days</label>
+        </div>
+      </header>
+      <div class="agent-strip" id="agent-strip" role="group" aria-label="Filter the board by agent"></div>
+      <div class="board-cols" id="board-cols">
+        <section class="board-col" data-col="backlog" aria-labelledby="col-backlog">
+          <header class="col-head"><h3 id="col-backlog">Backlog</h3><span class="col-count mono">0</span></header>
+          <p class="col-def">Recipes on disk never submitted</p>
+          <ol class="cards"></ol>
+        </section>
+        <section class="board-col" data-col="todo" aria-labelledby="col-todo">
+          <header class="col-head"><h3 id="col-todo">To do</h3><span class="col-count mono">0</span></header>
+          <p class="col-def">Reserved in the registry, waiting for a slot or provider</p>
+          <ol class="cards"></ol>
+        </section>
+        <section class="board-col" data-col="doing" aria-labelledby="col-doing">
+          <header class="col-head"><h3 id="col-doing">Doing</h3><span class="col-count mono">0</span></header>
+          <p class="col-def">Running, or unknown until reconciled</p>
+          <ol class="cards"></ol>
+        </section>
+        <section class="board-col" data-col="done" aria-labelledby="col-done">
+          <header class="col-head"><h3 id="col-done">Done</h3><span class="col-count mono">0</span></header>
+          <p class="col-def">Completed, failed or interrupted</p>
+          <ol class="cards"></ol>
+        </section>
+      </div>
+    </section>
+
+    <section class="view view-system" id="view-system" role="tabpanel" aria-labelledby="tab-system" hidden>
+      <header class="view-head">
+        <div>
+          <h2 class="view-title">hei-research pipeline</h2>
+          <p class="view-sub" id="system-sub">How a recipe becomes verified evidence, with jobs placed at their current stage</p>
+        </div>
+      </header>
+      <div class="system-body">
+        <ol class="pipeline" id="pipeline" aria-label="Pipeline stages"></ol>
+        <div class="system-lower">
+          <section class="panel" aria-labelledby="hdr-lifecycle">
+            <div class="module-head"><h3 id="hdr-lifecycle" class="module-title">Run lifecycle</h3><span class="module-tag">Registry states</span></div>
+            <svg id="lifecycle" class="lifecycle" role="img" aria-label="Run state machine with counts"></svg>
+          </section>
+          <section class="panel" aria-labelledby="hdr-budget">
+            <div class="module-head"><h3 id="hdr-budget" class="module-title">Compute budget</h3><span class="module-tag" id="budget-checked">Last 7 days</span></div>
+            <div class="budget" id="budget"></div>
+          </section>
+          <section class="panel" aria-labelledby="hdr-backends">
+            <div class="module-head"><h3 id="hdr-backends" class="module-title">Backends</h3><span class="module-tag">All registry runs</span></div>
+            <table class="data-table" id="backend-table">
+              <thead><tr><th scope="col">Backend</th><th scope="col">Runs</th><th scope="col">Completed</th><th scope="col">Failed</th><th scope="col">GPU hours</th><th scope="col">Median steps/s</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="view view-board" id="view-project" role="tabpanel" aria-labelledby="tab-project" hidden>
+      <header class="view-head">
+        <div>
+          <h2 class="view-title" id="project-title">Project</h2>
+          <p class="view-sub" id="project-sub">Read-only view of scientific state, blockers, claims, decisions and experiments</p>
+        </div>
+        <div class="board-controls">
+          <span class="badge" id="project-pub-state">—</span>
+          <span class="badge" id="project-phase-badge">—</span>
+        </div>
+      </header>
+      <div class="system-body" id="project-body">
+        <div class="system-lower">
+          <section class="panel" aria-labelledby="hdr-proj-claims">
+            <div class="module-head"><h3 id="hdr-proj-claims" class="module-title">Claims</h3><span class="module-tag" id="proj-claims-count">0</span></div>
+            <div id="proj-claims-list"></div>
+          </section>
+          <section class="panel" aria-labelledby="hdr-proj-blockers">
+            <div class="module-head"><h3 id="hdr-proj-blockers" class="module-title">Open blockers &amp; decisions</h3><span class="module-tag" id="proj-decisions-count">0</span></div>
+            <div id="proj-blockers-list"></div>
+          </section>
+          <section class="panel" aria-labelledby="hdr-proj-exps">
+            <div class="module-head"><h3 id="hdr-proj-exps" class="module-title">Experiments</h3><span class="module-tag" id="proj-exps-count">0</span></div>
+            <div id="proj-exps-list"></div>
+          </section>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <dialog id="settings-dialog" class="settings-dialog" closedby="any" aria-labelledby="settings-title">
+    <form method="dialog" class="dialog-shell">
+      <div class="dialog-head">
+        <h2 id="settings-title" class="dialog-title">Settings</h2>
+        <button type="submit" value="close" class="btn">Close</button>
+      </div>
+      <div class="dialog-body">
+        <h3 class="settings-group">Appearance</h3>
+        <div class="setting-row">
+          <label for="set-theme" class="setting-label">Color theme</label>
+          <select id="set-theme">
+            <option value="system">Follow system</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+        </div>
+        <label class="setting-toggle">
+          <span>
+            <span class="setting-label">Blue / amber palette</span>
+            <span class="setting-desc">Use amber instead of orange for negative values</span>
+          </span>
+          <input type="checkbox" id="set-colorblind">
+        </label>
+
+        <h3 class="settings-group">Topology</h3>
+        <div class="setting-row">
+          <div class="setting-meta">
+            <label for="set-edge-thresh" class="setting-label">Edge weight threshold</label>
+            <span class="setting-desc">Hide connections with |w| below this value</span>
+          </div>
+          <div class="setting-ctrl">
+            <input type="range" id="set-edge-thresh" min="0" max="0.8" step="0.05" value="0.10">
+            <span id="set-edge-thresh-val" class="mono setting-num">0.10</span>
+          </div>
+        </div>
+        <label class="setting-toggle">
+          <span>
+            <span class="setting-label">Unit activation values</span>
+            <span class="setting-desc">Print the activation inside each unit</span>
+          </span>
+          <input type="checkbox" id="set-node-vals" checked>
+        </label>
+        <label class="setting-toggle">
+          <span>
+            <span class="setting-label">Signal pulses</span>
+            <span class="setting-desc">Illustrative forward and backward motion on visible edges</span>
+          </span>
+          <input type="checkbox" id="set-pulses" checked>
+        </label>
+        <label class="setting-toggle">
+          <span>
+            <span class="setting-label">Dot grid</span>
+            <span class="setting-desc">Faint reference grid behind the topology</span>
+          </span>
+          <input type="checkbox" id="set-grid" checked>
+        </label>
+        <label class="setting-toggle">
+          <span>
+            <span class="setting-label">Camera drift</span>
+            <span class="setting-desc">Slow ambient pan, off for precise inspection</span>
+          </span>
+          <input type="checkbox" id="set-autopan">
+        </label>
+
+        <h3 class="settings-group">Telemetry</h3>
+        <div class="setting-row">
+          <label for="set-history" class="setting-label">Trend chart window</label>
+          <select id="set-history">
+            <option value="60">60 samples</option>
+            <option value="120">120 samples</option>
+            <option value="240" selected>240 samples</option>
+          </select>
+        </div>
+
+        <h3 class="settings-group">Ambient audio</h3>
+        <div class="setting-row">
+          <div class="setting-meta">
+            <span class="setting-label">Audio track</span>
+            <span class="setting-desc">Optional local file, muted until loaded</span>
+          </div>
+          <div class="setting-ctrl">
+            <button type="button" id="btn-audio" class="btn" aria-pressed="false">Load file</button>
+            <input type="file" id="audio-file-input" accept="audio/*" class="sr-only" aria-label="Choose local ambient audio file">
+          </div>
+        </div>
+        <p class="settings-foot">Keys: <kbd>Space</kbd> pause · <kbd>,</kbd> settings · <kbd>[</kbd> <kbd>]</kbd> step through history · <kbd>L</kbd> live</p>
+      </div>
+    </form>
+  </dialog>
+
+  <audio id="ambient-audio" loop preload="none"></audio>
+  <script src="/static/app.js" type="module"></script>
+  <script src="/static/board.js" type="module"></script>
+</body>
+</html>

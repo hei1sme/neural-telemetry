@@ -1,0 +1,87 @@
+{
+ "machine": "x86_64",
+ "cpu_count": 22,
+ "python": "3.12.3",
+ "torch": "2.16.0+cu132",
+ "device": "cpu",
+ "threads": 4,
+ "gpu": null,
+ "time": [],
+ "memory": [
+  {
+   "model": "mlp",
+   "setting": "none",
+   "peak_mb": 815
+  },
+  {
+   "model": "mlp",
+   "setting": "scalars",
+   "peak_mb": 815
+  },
+  {
+   "model": "mlp",
+   "setting": "layers",
+   "peak_mb": 816
+  },
+  {
+   "model": "mlp",
+   "setting": "layers+act",
+   "peak_mb": 816
+  },
+  {
+   "model": "mlp",
+   "setting": "tensorboard",
+   "peak_mb": 816
+  },
+  {
+   "model": "cnn",
+   "setting": "none",
+   "peak_mb": 827
+  },
+  {
+   "model": "cnn",
+   "setting": "scalars",
+   "peak_mb": 828
+  },
+  {
+   "model": "cnn",
+   "setting": "layers",
+   "peak_mb": 828
+  },
+  {
+   "model": "cnn",
+   "setting": "layers+act",
+   "peak_mb": 829
+  },
+  {
+   "model": "cnn",
+   "setting": "tensorboard",
+   "peak_mb": 831
+  },
+  {
+   "model": "transformer",
+   "setting": "none",
+   "peak_mb": 793
+  },
+  {
+   "model": "transformer",
+   "setting": "scalars",
+   "peak_mb": 793
+  },
+  {
+   "model": "transformer",
+   "setting": "layers",
+   "peak_mb": 793
+  },
+  {
+   "model": "transformer",
+   "setting": "layers+act",
+   "peak_mb": 812
+  },
+  {
+   "model": "transformer",
+   "setting": "tensorboard",
+   "peak_mb": 813
+  }
+ ]
+}

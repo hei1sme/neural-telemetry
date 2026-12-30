@@ -1,0 +1,7960 @@
+{
+ "setup": {
+  "steps": 400,
+  "onset": 200,
+  "every": 5,
+  "torch": "2.16.0+cu132"
+ },
+ "loss_rule_k": {
+  "mlp": 1.7683360420353353,
+  "cnn": 1.1477520279436813
+ },
+ "summary": [
+  {
+   "model": "mlp",
+   "case": "dead_units",
+   "runs": 10,
+   "median_test_accuracy": 0.9673,
+   "median_twin_accuracy": 0.9723,
+   "signals": {
+    "loss rule": {
+     "raised": 1,
+     "share_95": [
+      0.018,
+      0.404
+     ],
+     "median_delay_steps": 120
+    },
+    "loss checks": {
+     "raised": 0,
+     "share_95": [
+      0,
+      0.278
+     ],
+     "median_delay_steps": null
+    },
+    "gradient check": {
+     "raised": 0,
+     "share_95": [
+      0,
+      0.278
+     ],
+     "median_delay_steps": null
+    },
+    "layer checks": {
+     "raised": 10,
+     "share_95": [
+      0.722,
+      1
+     ],
+     "median_delay_steps": 0
+    },
+    "ideal loss curve": {
+     "raised": 10,
+     "share_95": [
+      0.722,
+      1
+     ],
+     "median_delay_steps": 0
+    }
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "lr_jump",
+   "runs": 10,
+   "median_test_accuracy": 0.0856,
+   "median_twin_accuracy": 0.9723,
+   "signals": {
+    "loss rule": {
+     "raised": 10,
+     "share_95": [
+      0.722,
+      1
+     ],
+     "median_delay_steps": 5
+    },
+    "loss checks": {
+     "raised": 10,
+     "share_95": [
+      0.722,
+      1
+     ],
+     "median_delay_steps": 5
+    },
+    "gradient check": {
+     "raised": 9,
+     "share_95": [
+      0.596,
+      0.982
+     ],
+     "median_delay_steps": 5
+    },
+    "layer checks": {
+     "raised": 10,
+     "share_95": [
+      0.722,
+      1
+     ],
+     "median_delay_steps": 5
+    },
+    "ideal loss curve": {
+     "raised": 10,
+     "share_95": [
+      0.722,
+      1
+     ],
+     "median_delay_steps": 5
+    }
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "frozen_layer",
+   "runs": 10,
+   "median_test_accuracy": 0.96855,
+   "median_twin_accuracy": 0.9723,
+   "signals": {
+    "loss rule": {
+     "raised": 0,
+     "share_95": [
+      0,
+      0.278
+     ],
+     "median_delay_steps": null
+    },
+    "loss checks": {
+     "raised": 0,
+     "share_95": [
+      0,
+      0.278
+     ],
+     "median_delay_steps": null
+    },
+    "gradient check": {
+     "raised": 0,
+     "share_95": [
+      0,
+      0.278
+     ],
+     "median_delay_steps": null
+    },
+    "layer checks": {
+     "raised": 10,
+     "share_95": [
+      0.722,
+      1
+     ],
+     "median_delay_steps": 20
+    },
+    "ideal loss curve": {
+     "raised": 2,
+     "share_95": [
+      0.057,
+      0.51
+     ],
+     "median_delay_steps": 57.5
+    }
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "not_in_optimizer",
+   "runs": 10,
+   "median_test_accuracy": 0.96855,
+   "median_twin_accuracy": 0.9723,
+   "signals": {
+    "loss rule": {
+     "raised": 0,
+     "share_95": [
+      0,
+      0.278
+     ],
+     "median_delay_steps": null
+    },
+    "loss checks": {
+     "raised": 0,
+     "share_95": [
+      0,
+      0.278
+     ],
+     "median_delay_steps": null
+    },
+    "gradient check": {
+     "raised": 0,
+     "share_95": [
+      0,
+      0.278
+     ],
+     "median_delay_steps": null
+    },
+    "layer checks": {
+     "raised": 10,
+     "share_95": [
+      0.722,
+      1
+     ],
+     "median_delay_steps": 20
+    },
+    "ideal loss curve": {
+     "raised": 2,
+     "share_95": [
+      0.057,
+      0.51
+     ],
+     "median_delay_steps": 57.5
+    }
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "weight_blowup",
+   "runs": 10,
+   "median_test_accuracy": 0.0856,
+   "median_twin_accuracy": 0.9723,
+   "signals": {
+    "loss rule": {
+     "raised": 10,
+     "share_95": [
+      0.722,
+      1
+     ],
+     "median_delay_steps": 5
+    },
+    "loss checks": {
+     "raised": 10,
+     "share_95": [
+      0.722,
+      1
+     ],
+     "median_delay_steps": 5
+    },
+    "gradient check": {
+     "raised": 10,
+     "share_95": [
+      0.722,
+      1
+     ],
+     "median_delay_steps": 0
+    },
+    "layer checks": {
+     "raised": 10,
+     "share_95": [
+      0.722,
+      1
+     ],
+     "median_delay_steps": 10
+    },
+    "ideal loss curve": {
+     "raised": 10,
+     "share_95": [
+      0.722,
+      1
+     ],
+     "median_delay_steps": 0
+    }
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "inf_input",
+   "runs": 10,
+   "median_test_accuracy": 0.0856,
+   "median_twin_accuracy": 0.9723,
+   "signals": {
+    "loss rule": {
+     "raised": 10,
+     "share_95": [
+      0.722,
+      1
+     ],
+     "median_delay_steps": 0
+    },
+    "loss checks": {
+     "raised": 10,
+     "share_95": [
+      0.722,
+      1
+     ],
+     "median_delay_steps": 0
+    },
+    "gradient check": {
+     "raised": 10,
+     "share_95": [
+      0.722,
+      1
+     ],
+     "median_delay_steps": 0
+    },
+    "layer checks": {
+     "raised": 10,
+     "share_95": [
+      0.722,
+      1
+     ],
+     "median_delay_steps": 0
+    },
+    "ideal loss curve": {
+     "raised": 10,
+     "share_95": [
+      0.722,
+      1
+     ],
+     "median_delay_steps": 0
+    }
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "random_labels",
+   "runs": 10,
+   "median_test_accuracy": 0.1058,
+   "median_twin_accuracy": 0.9723,
+   "signals": {
+    "loss rule": {
+     "raised": 10,
+     "share_95": [
+      0.722,
+      1
+     ],
+     "median_delay_steps": 0
+    },
+    "loss checks": {
+     "raised": 10,
+     "share_95": [
+      0.722,
+      1
+     ],
+     "median_delay_steps": 15
+    },
+    "gradient check": {
+     "raised": 10,
+     "share_95": [
+      0.722,
+      1
+     ],
+     "median_delay_steps": 0
+    },
+    "layer checks": {
+     "raised": 10,
+     "share_95": [
+      0.722,
+      1
+     ],
+     "median_delay_steps": 10
+    },
+    "ideal loss curve": {
+     "raised": 10,
+     "share_95": [
+      0.722,
+      1
+     ],
+     "median_delay_steps": 0
+    }
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "vanishing",
+   "runs": 10,
+   "median_test_accuracy": 0.1033,
+   "median_twin_accuracy": 0.9723,
+   "signals": {
+    "loss rule": {
+     "raised": 3,
+     "share_95": [
+      0.108,
+      0.603
+     ],
+     "median_delay_steps": 80
+    },
+    "loss checks": {
+     "raised": 0,
+     "share_95": [
+      0,
+      0.278
+     ],
+     "median_delay_steps": null
+    },
+    "gradient check": {
+     "raised": 0,
+     "share_95": [
+      0,
+      0.278
+     ],
+     "median_delay_steps": null
+    },
+    "layer checks": {
+     "raised": 10,
+     "share_95": [
+      0.722,
+      1
+     ],
+     "median_delay_steps": 20
+    },
+    "ideal loss curve": {
+     "raised": 10,
+     "share_95": [
+      0.722,
+      1
+     ],
+     "median_delay_steps": 50
+    }
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "constant",
+   "runs": 20,
+   "median_test_accuracy": 0.9723,
+   "median_twin_accuracy": 0.9723,
+   "signals": {
+    "loss rule": {
+     "raised": 0,
+     "share_95": [
+      0,
+      0.161
+     ],
+     "median_delay_steps": null
+    },
+    "loss checks": {
+     "raised": 1,
+     "share_95": [
+      0.009,
+      0.236
+     ],
+     "median_delay_steps": 195
+    },
+    "gradient check": {
+     "raised": 0,
+     "share_95": [
+      0,
+      0.161
+     ],
+     "median_delay_steps": null
+    },
+    "layer checks": {
+     "raised": 0,
+     "share_95": [
+      0,
+      0.161
+     ],
+     "median_delay_steps": null
+    },
+    "ideal loss curve": {
+     "raised": 0,
+     "share_95": [
+      0,
+      0.161
+     ],
+     "median_delay_steps": null
+    }
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "lr_drop",
+   "runs": 20,
+   "median_test_accuracy": 0.96855,
+   "median_twin_accuracy": 0.9723,
+   "signals": {
+    "loss rule": {
+     "raised": 0,
+     "share_95": [
+      0,
+      0.161
+     ],
+     "median_delay_steps": null
+    },
+    "loss checks": {
+     "raised": 0,
+     "share_95": [
+      0,
+      0.161
+     ],
+     "median_delay_steps": null
+    },
+    "gradient check": {
+     "raised": 0,
+     "share_95": [
+      0,
+      0.161
+     ],
+     "median_delay_steps": null
+    },
+    "layer checks": {
+     "raised": 0,
+     "share_95": [
+      0,
+      0.161
+     ],
+     "median_delay_steps": null
+    },
+    "ideal loss curve": {
+     "raised": 3,
+     "share_95": [
+      0.052,
+      0.36
+     ],
+     "median_delay_steps": 180
+    }
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "dropout",
+   "runs": 20,
+   "median_test_accuracy": 0.9723,
+   "median_twin_accuracy": 0.9723,
+   "signals": {
+    "loss rule": {
+     "raised": 0,
+     "share_95": [
+      0,
+      0.161
+     ],
+     "median_delay_steps": null
+    },
+    "loss checks": {
+     "raised": 0,
+     "share_95": [
+      0,
+      0.161
+     ],
+     "median_delay_steps": null
+    },
+    "gradient check": {
+     "raised": 0,
+     "share_95": [
+      0,
+      0.161
+     ],
+     "median_delay_steps": null
+    },
+    "layer checks": {
+     "raised": 0,
+     "share_95": [
+      0,
+      0.161
+     ],
+     "median_delay_steps": null
+    },
+    "ideal loss curve": {
+     "raised": 20,
+     "share_95": [
+      0.839,
+      1
+     ],
+     "median_delay_steps": 0
+    }
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "dead_units",
+   "runs": 10,
+   "median_test_accuracy": 0.9849,
+   "median_twin_accuracy": 0.9849,
+   "signals": {
+    "loss rule": {
+     "raised": 0,
+     "share_95": [
+      0,
+      0.278
+     ],
+     "median_delay_steps": null
+    },
+    "loss checks": {
+     "raised": 0,
+     "share_95": [
+      0,
+      0.278
+     ],
+     "median_delay_steps": null
+    },
+    "gradient check": {
+     "raised": 0,
+     "share_95": [
+      0,
+      0.278
+     ],
+     "median_delay_steps": null
+    },
+    "layer checks": {
+     "raised": 4,
+     "share_95": [
+      0.168,
+      0.687
+     ],
+     "median_delay_steps": 0
+    },
+    "ideal loss curve": {
+     "raised": 10,
+     "share_95": [
+      0.722,
+      1
+     ],
+     "median_delay_steps": 0
+    }
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "lr_jump",
+   "runs": 10,
+   "median_test_accuracy": 0.93075,
+   "median_twin_accuracy": 0.9849,
+   "signals": {
+    "loss rule": {
+     "raised": 10,
+     "share_95": [
+      0.722,
+      1
+     ],
+     "median_delay_steps": 5
+    },
+    "loss checks": {
+     "raised": 10,
+     "share_95": [
+      0.722,
+      1
+     ],
+     "median_delay_steps": 15
+    },
+    "gradient check": {
+     "raised": 2,
+     "share_95": [
+      0.057,
+      0.51
+     ],
+     "median_delay_steps": 10
+    },
+    "layer checks": {
+     "raised": 4,
+     "share_95": [
+      0.168,
+      0.687
+     ],
+     "median_delay_steps": 5
+    },
+    "ideal loss curve": {
+     "raised": 10,
+     "share_95": [
+      0.722,
+      1
+     ],
+     "median_delay_steps": 5
+    }
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "frozen_layer",
+   "runs": 10,
+   "median_test_accuracy": 0.9824,
+   "median_twin_accuracy": 0.9849,
+   "signals": {
+    "loss rule": {
+     "raised": 2,
+     "share_95": [
+      0.057,
+      0.51
+     ],
+     "median_delay_steps": 170
+    },
+    "loss checks": {
+     "raised": 1,
+     "share_95": [
+      0.018,
+      0.404
+     ],
+     "median_delay_steps": 185
+    },
+    "gradient check": {
+     "raised": 0,
+     "share_95": [
+      0,
+      0.278
+     ],
+     "median_delay_steps": null
+    },
+    "layer checks": {
+     "raised": 4,
+     "share_95": [
+      0.168,
+      0.687
+     ],
+     "median_delay_steps": 20
+    },
+    "ideal loss curve": {
+     "raised": 0,
+     "share_95": [
+      0,
+      0.278
+     ],
+     "median_delay_steps": null
+    }
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "not_in_optimizer",
+   "runs": 10,
+   "median_test_accuracy": 0.9824,
+   "median_twin_accuracy": 0.9849,
+   "signals": {
+    "loss rule": {
+     "raised": 2,
+     "share_95": [
+      0.057,
+      0.51
+     ],
+     "median_delay_steps": 170
+    },
+    "loss checks": {
+     "raised": 1,
+     "share_95": [
+      0.018,
+      0.404
+     ],
+     "median_delay_steps": 185
+    },
+    "gradient check": {
+     "raised": 0,
+     "share_95": [
+      0,
+      0.278
+     ],
+     "median_delay_steps": null
+    },
+    "layer checks": {
+     "raised": 4,
+     "share_95": [
+      0.168,
+      0.687
+     ],
+     "median_delay_steps": 20
+    },
+    "ideal loss curve": {
+     "raised": 0,
+     "share_95": [
+      0,
+      0.278
+     ],
+     "median_delay_steps": null
+    }
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "weight_blowup",
+   "runs": 10,
+   "median_test_accuracy": 0.9861500000000001,
+   "median_twin_accuracy": 0.9849,
+   "signals": {
+    "loss rule": {
+     "raised": 10,
+     "share_95": [
+      0.722,
+      1
+     ],
+     "median_delay_steps": 7.5
+    },
+    "loss checks": {
+     "raised": 5,
+     "share_95": [
+      0.237,
+      0.763
+     ],
+     "median_delay_steps": 35
+    },
+    "gradient check": {
+     "raised": 10,
+     "share_95": [
+      0.722,
+      1
+     ],
+     "median_delay_steps": 0
+    },
+    "layer checks": {
+     "raised": 2,
+     "share_95": [
+      0.057,
+      0.51
+     ],
+     "median_delay_steps": 62.5
+    },
+    "ideal loss curve": {
+     "raised": 10,
+     "share_95": [
+      0.722,
+      1
+     ],
+     "median_delay_steps": 5
+    }
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "inf_input",
+   "runs": 10,
+   "median_test_accuracy": 0.0856,
+   "median_twin_accuracy": 0.9849,
+   "signals": {
+    "loss rule": {
+     "raised": 10,
+     "share_95": [
+      0.722,
+      1
+     ],
+     "median_delay_steps": 0
+    },
+    "loss checks": {
+     "raised": 10,
+     "share_95": [
+      0.722,
+      1
+     ],
+     "median_delay_steps": 0
+    },
+    "gradient check": {
+     "raised": 10,
+     "share_95": [
+      0.722,
+      1
+     ],
+     "median_delay_steps": 0
+    },
+    "layer checks": {
+     "raised": 4,
+     "share_95": [
+      0.168,
+      0.687
+     ],
+     "median_delay_steps": 0
+    },
+    "ideal loss curve": {
+     "raised": 10,
+     "share_95": [
+      0.722,
+      1
+     ],
+     "median_delay_steps": 0
+    }
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "random_labels",
+   "runs": 10,
+   "median_test_accuracy": 0.1033,
+   "median_twin_accuracy": 0.9849,
+   "signals": {
+    "loss rule": {
+     "raised": 10,
+     "share_95": [
+      0.722,
+      1
+     ],
+     "median_delay_steps": 0
+    },
+    "loss checks": {
+     "raised": 10,
+     "share_95": [
+      0.722,
+      1
+     ],
+     "median_delay_steps": 0
+    },
+    "gradient check": {
+     "raised": 10,
+     "share_95": [
+      0.722,
+      1
+     ],
+     "median_delay_steps": 0
+    },
+    "layer checks": {
+     "raised": 10,
+     "share_95": [
+      0.722,
+      1
+     ],
+     "median_delay_steps": 10
+    },
+    "ideal loss curve": {
+     "raised": 10,
+     "share_95": [
+      0.722,
+      1
+     ],
+     "median_delay_steps": 0
+    }
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "vanishing",
+   "runs": 10,
+   "median_test_accuracy": 0.0856,
+   "median_twin_accuracy": 0.9849,
+   "signals": {
+    "loss rule": {
+     "raised": 6,
+     "share_95": [
+      0.313,
+      0.832
+     ],
+     "median_delay_steps": 332.5
+    },
+    "loss checks": {
+     "raised": 0,
+     "share_95": [
+      0,
+      0.278
+     ],
+     "median_delay_steps": null
+    },
+    "gradient check": {
+     "raised": 0,
+     "share_95": [
+      0,
+      0.278
+     ],
+     "median_delay_steps": null
+    },
+    "layer checks": {
+     "raised": 10,
+     "share_95": [
+      0.722,
+      1
+     ],
+     "median_delay_steps": 20
+    },
+    "ideal loss curve": {
+     "raised": 10,
+     "share_95": [
+      0.722,
+      1
+     ],
+     "median_delay_steps": 20
+    }
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "constant",
+   "runs": 20,
+   "median_test_accuracy": 0.9849,
+   "median_twin_accuracy": 0.9849,
+   "signals": {
+    "loss rule": {
+     "raised": 2,
+     "share_95": [
+      0.028,
+      0.301
+     ],
+     "median_delay_steps": 162.5
+    },
+    "loss checks": {
+     "raised": 1,
+     "share_95": [
+      0.009,
+      0.236
+     ],
+     "median_delay_steps": 185
+    },
+    "gradient check": {
+     "raised": 0,
+     "share_95": [
+      0,
+      0.161
+     ],
+     "median_delay_steps": null
+    },
+    "layer checks": {
+     "raised": 1,
+     "share_95": [
+      0.009,
+      0.236
+     ],
+     "median_delay_steps": 180
+    },
+    "ideal loss curve": {
+     "raised": 0,
+     "share_95": [
+      0,
+      0.161
+     ],
+     "median_delay_steps": null
+    }
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "lr_drop",
+   "runs": 20,
+   "median_test_accuracy": 0.9798,
+   "median_twin_accuracy": 0.9849,
+   "signals": {
+    "loss rule": {
+     "raised": 1,
+     "share_95": [
+      0.009,
+      0.236
+     ],
+     "median_delay_steps": 180
+    },
+    "loss checks": {
+     "raised": 0,
+     "share_95": [
+      0,
+      0.161
+     ],
+     "median_delay_steps": null
+    },
+    "gradient check": {
+     "raised": 0,
+     "share_95": [
+      0,
+      0.161
+     ],
+     "median_delay_steps": null
+    },
+    "layer checks": {
+     "raised": 0,
+     "share_95": [
+      0,
+      0.161
+     ],
+     "median_delay_steps": null
+    },
+    "ideal loss curve": {
+     "raised": 0,
+     "share_95": [
+      0,
+      0.161
+     ],
+     "median_delay_steps": null
+    }
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "dropout",
+   "runs": 20,
+   "median_test_accuracy": 0.9849,
+   "median_twin_accuracy": 0.9849,
+   "signals": {
+    "loss rule": {
+     "raised": 2,
+     "share_95": [
+      0.028,
+      0.301
+     ],
+     "median_delay_steps": 165
+    },
+    "loss checks": {
+     "raised": 0,
+     "share_95": [
+      0,
+      0.161
+     ],
+     "median_delay_steps": null
+    },
+    "gradient check": {
+     "raised": 0,
+     "share_95": [
+      0,
+      0.161
+     ],
+     "median_delay_steps": null
+    },
+    "layer checks": {
+     "raised": 3,
+     "share_95": [
+      0.052,
+      0.36
+     ],
+     "median_delay_steps": 95
+    },
+    "ideal loss curve": {
+     "raised": 6,
+     "share_95": [
+      0.145,
+      0.519
+     ],
+     "median_delay_steps": 37.5
+    }
+   }
+  }
+ ],
+ "rows": [
+  {
+   "model": "mlp",
+   "case": "dead_units",
+   "seed": 0,
+   "test_accuracy": 0.9698,
+   "twin_accuracy": 0.9723,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": 0,
+    "ideal loss curve": 0
+   },
+   "raised_by": {
+    "layer checks": [
+     "Inactive units"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.05,
+    "layer checks": 0.5
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "dead_units",
+   "seed": 1,
+   "test_accuracy": 0.9673,
+   "twin_accuracy": 0.9597,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": 0,
+    "ideal loss curve": 0
+   },
+   "raised_by": {
+    "layer checks": [
+     "Inactive units"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.0625,
+    "layer checks": 0.5
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "dead_units",
+   "seed": 2,
+   "test_accuracy": 0.9647,
+   "twin_accuracy": 0.9395,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": 0,
+    "ideal loss curve": 0
+   },
+   "raised_by": {
+    "layer checks": [
+     "Inactive units"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.0625,
+    "layer checks": 0.525
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "dead_units",
+   "seed": 3,
+   "test_accuracy": 0.9673,
+   "twin_accuracy": 0.9622,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": 0,
+    "ideal loss curve": 0
+   },
+   "raised_by": {
+    "layer checks": [
+     "Inactive units"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.0375,
+    "layer checks": 0.5
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "dead_units",
+   "seed": 4,
+   "test_accuracy": 0.9748,
+   "twin_accuracy": 0.9723,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": 0,
+    "ideal loss curve": 0
+   },
+   "raised_by": {
+    "layer checks": [
+     "Inactive units"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.0625,
+    "layer checks": 0.5
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "dead_units",
+   "seed": 5,
+   "test_accuracy": 0.9597,
+   "twin_accuracy": 0.9798,
+   "delay": {
+    "loss rule": 120,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": 0,
+    "ideal loss curve": 0
+   },
+   "raised_by": {
+    "layer checks": [
+     "Inactive units"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0.025,
+    "loss checks": 0,
+    "gradient check": 0.0875,
+    "layer checks": 0.5
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "dead_units",
+   "seed": 6,
+   "test_accuracy": 0.9673,
+   "twin_accuracy": 0.9824,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": 0,
+    "ideal loss curve": 0
+   },
+   "raised_by": {
+    "layer checks": [
+     "Inactive units"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.0375,
+    "layer checks": 0.5
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "dead_units",
+   "seed": 7,
+   "test_accuracy": 0.9723,
+   "twin_accuracy": 0.9773,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": 0,
+    "ideal loss curve": 0
+   },
+   "raised_by": {
+    "layer checks": [
+     "Inactive units"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.0625,
+    "layer checks": 0.5
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "dead_units",
+   "seed": 8,
+   "test_accuracy": 0.9698,
+   "twin_accuracy": 0.9723,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": 0,
+    "ideal loss curve": 0
+   },
+   "raised_by": {
+    "layer checks": [
+     "Inactive units"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.075,
+    "layer checks": 0.5
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "dead_units",
+   "seed": 9,
+   "test_accuracy": 0.9547,
+   "twin_accuracy": 0.9673,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": 0,
+    "ideal loss curve": 0
+   },
+   "raised_by": {
+    "layer checks": [
+     "Inactive units"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.075,
+    "layer checks": 0.5
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "lr_jump",
+   "seed": 0,
+   "test_accuracy": 0.1083,
+   "twin_accuracy": 0.9723,
+   "delay": {
+    "loss rule": 5,
+    "loss checks": 5,
+    "gradient check": 5,
+    "layer checks": 5,
+    "ideal loss curve": 5
+   },
+   "raised_by": {
+    "loss checks": [
+     "Loss trend"
+    ],
+    "gradient check": [
+     "Gradient norm"
+    ],
+    "layer checks": [
+     "Inactive units"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0.275,
+    "loss checks": 0.25,
+    "gradient check": 0.0625,
+    "layer checks": 0.4875
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "lr_jump",
+   "seed": 1,
+   "test_accuracy": 0.1033,
+   "twin_accuracy": 0.9597,
+   "delay": {
+    "loss rule": 5,
+    "loss checks": 5,
+    "gradient check": 5,
+    "layer checks": 5,
+    "ideal loss curve": 5
+   },
+   "raised_by": {
+    "loss checks": [
+     "Loss trend"
+    ],
+    "gradient check": [
+     "Gradient norm"
+    ],
+    "layer checks": [
+     "Inactive units"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0.275,
+    "loss checks": 0.25,
+    "gradient check": 0.075,
+    "layer checks": 0.4875
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "lr_jump",
+   "seed": 2,
+   "test_accuracy": 0.0856,
+   "twin_accuracy": 0.9395,
+   "delay": {
+    "loss rule": 5,
+    "loss checks": 5,
+    "gradient check": 5,
+    "layer checks": 5,
+    "ideal loss curve": 5
+   },
+   "raised_by": {
+    "loss checks": [
+     "Loss trend"
+    ],
+    "gradient check": [
+     "Gradient norm"
+    ],
+    "layer checks": [
+     "Inactive units"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0.4875,
+    "loss checks": 0.4875,
+    "gradient check": 0.55,
+    "layer checks": 0.5125
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "lr_jump",
+   "seed": 3,
+   "test_accuracy": 0.0781,
+   "twin_accuracy": 0.9622,
+   "delay": {
+    "loss rule": 5,
+    "loss checks": 5,
+    "gradient check": 5,
+    "layer checks": 5,
+    "ideal loss curve": 5
+   },
+   "raised_by": {
+    "loss checks": [
+     "Loss trend"
+    ],
+    "gradient check": [
+     "Gradient norm"
+    ],
+    "layer checks": [
+     "Inactive units"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0.275,
+    "loss checks": 0.2875,
+    "gradient check": 0.05,
+    "layer checks": 0.4875
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "lr_jump",
+   "seed": 4,
+   "test_accuracy": 0.1083,
+   "twin_accuracy": 0.9723,
+   "delay": {
+    "loss rule": 5,
+    "loss checks": 5,
+    "gradient check": 5,
+    "layer checks": 5,
+    "ideal loss curve": 5
+   },
+   "raised_by": {
+    "loss checks": [
+     "Loss trend"
+    ],
+    "gradient check": [
+     "Gradient norm"
+    ],
+    "layer checks": [
+     "Inactive units"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0.275,
+    "loss checks": 0.25,
+    "gradient check": 0.075,
+    "layer checks": 0.4875
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "lr_jump",
+   "seed": 5,
+   "test_accuracy": 0.0781,
+   "twin_accuracy": 0.9798,
+   "delay": {
+    "loss rule": 5,
+    "loss checks": 5,
+    "gradient check": 5,
+    "layer checks": 5,
+    "ideal loss curve": 5
+   },
+   "raised_by": {
+    "loss checks": [
+     "Loss trend"
+    ],
+    "gradient check": [
+     "Gradient norm"
+    ],
+    "layer checks": [
+     "Inactive units"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0.275,
+    "loss checks": 0.25,
+    "gradient check": 0.1,
+    "layer checks": 0.4875
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "lr_jump",
+   "seed": 6,
+   "test_accuracy": 0.0856,
+   "twin_accuracy": 0.9824,
+   "delay": {
+    "loss rule": 5,
+    "loss checks": 5,
+    "gradient check": 5,
+    "layer checks": 5,
+    "ideal loss curve": 5
+   },
+   "raised_by": {
+    "loss checks": [
+     "Loss trend"
+    ],
+    "gradient check": [
+     "Gradient norm"
+    ],
+    "layer checks": [
+     "Inactive units"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0.275,
+    "loss checks": 0.25,
+    "gradient check": 0.05,
+    "layer checks": 0.4875
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "lr_jump",
+   "seed": 7,
+   "test_accuracy": 0.1083,
+   "twin_accuracy": 0.9773,
+   "delay": {
+    "loss rule": 5,
+    "loss checks": 5,
+    "gradient check": 5,
+    "layer checks": 5,
+    "ideal loss curve": 5
+   },
+   "raised_by": {
+    "loss checks": [
+     "Loss trend"
+    ],
+    "gradient check": [
+     "Gradient norm"
+    ],
+    "layer checks": [
+     "Inactive units"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0.275,
+    "loss checks": 0.25,
+    "gradient check": 0.075,
+    "layer checks": 0.4875
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "lr_jump",
+   "seed": 8,
+   "test_accuracy": 0.0856,
+   "twin_accuracy": 0.9723,
+   "delay": {
+    "loss rule": 5,
+    "loss checks": 5,
+    "gradient check": 5,
+    "layer checks": 5,
+    "ideal loss curve": 5
+   },
+   "raised_by": {
+    "loss checks": [
+     "Loss trend"
+    ],
+    "gradient check": [
+     "Gradient norm"
+    ],
+    "layer checks": [
+     "Inactive units"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0.4875,
+    "loss checks": 0.4875,
+    "gradient check": 0.5625,
+    "layer checks": 0.4875
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "lr_jump",
+   "seed": 9,
+   "test_accuracy": 0.0781,
+   "twin_accuracy": 0.9673,
+   "delay": {
+    "loss rule": 10,
+    "loss checks": 30,
+    "gradient check": null,
+    "layer checks": 5,
+    "ideal loss curve": 5
+   },
+   "raised_by": {
+    "loss checks": [
+     "Loss trend"
+    ],
+    "layer checks": [
+     "Inactive units"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0.2625,
+    "loss checks": 0.4,
+    "gradient check": 0.075,
+    "layer checks": 0.4875
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "frozen_layer",
+   "seed": 0,
+   "test_accuracy": 0.9723,
+   "twin_accuracy": 0.9723,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": 20,
+    "ideal loss curve": null
+   },
+   "raised_by": {
+    "layer checks": [
+     "Layer gradient"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.05,
+    "layer checks": 0.45
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "frozen_layer",
+   "seed": 1,
+   "test_accuracy": 0.9622,
+   "twin_accuracy": 0.9597,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": 20,
+    "ideal loss curve": null
+   },
+   "raised_by": {
+    "layer checks": [
+     "Layer gradient"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.0625,
+    "layer checks": 0.45
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "frozen_layer",
+   "seed": 2,
+   "test_accuracy": 0.9647,
+   "twin_accuracy": 0.9395,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": 20,
+    "ideal loss curve": 85
+   },
+   "raised_by": {
+    "layer checks": [
+     "Layer gradient"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.0625,
+    "layer checks": 0.475
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "frozen_layer",
+   "seed": 3,
+   "test_accuracy": 0.9597,
+   "twin_accuracy": 0.9622,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": 20,
+    "ideal loss curve": null
+   },
+   "raised_by": {
+    "layer checks": [
+     "Layer gradient"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.0375,
+    "layer checks": 0.45
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "frozen_layer",
+   "seed": 4,
+   "test_accuracy": 0.9673,
+   "twin_accuracy": 0.9723,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": 20,
+    "ideal loss curve": null
+   },
+   "raised_by": {
+    "layer checks": [
+     "Layer gradient"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.0625,
+    "layer checks": 0.45
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "frozen_layer",
+   "seed": 5,
+   "test_accuracy": 0.9824,
+   "twin_accuracy": 0.9798,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": 20,
+    "ideal loss curve": null
+   },
+   "raised_by": {
+    "layer checks": [
+     "Layer gradient"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.0875,
+    "layer checks": 0.45
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "frozen_layer",
+   "seed": 6,
+   "test_accuracy": 0.9698,
+   "twin_accuracy": 0.9824,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": 20,
+    "ideal loss curve": 30
+   },
+   "raised_by": {
+    "layer checks": [
+     "Layer gradient"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.0375,
+    "layer checks": 0.45
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "frozen_layer",
+   "seed": 7,
+   "test_accuracy": 0.9698,
+   "twin_accuracy": 0.9773,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": 20,
+    "ideal loss curve": null
+   },
+   "raised_by": {
+    "layer checks": [
+     "Layer gradient"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.0625,
+    "layer checks": 0.45
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "frozen_layer",
+   "seed": 8,
+   "test_accuracy": 0.9748,
+   "twin_accuracy": 0.9723,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": 20,
+    "ideal loss curve": null
+   },
+   "raised_by": {
+    "layer checks": [
+     "Layer gradient"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.075,
+    "layer checks": 0.45
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "frozen_layer",
+   "seed": 9,
+   "test_accuracy": 0.9471,
+   "twin_accuracy": 0.9673,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": 20,
+    "ideal loss curve": null
+   },
+   "raised_by": {
+    "layer checks": [
+     "Layer gradient"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.075,
+    "layer checks": 0.45
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "not_in_optimizer",
+   "seed": 0,
+   "test_accuracy": 0.9723,
+   "twin_accuracy": 0.9723,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": 20,
+    "ideal loss curve": null
+   },
+   "raised_by": {
+    "layer checks": [
+     "Layer update"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.05,
+    "layer checks": 0.45
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "not_in_optimizer",
+   "seed": 1,
+   "test_accuracy": 0.9622,
+   "twin_accuracy": 0.9597,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": 20,
+    "ideal loss curve": null
+   },
+   "raised_by": {
+    "layer checks": [
+     "Layer update"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.0625,
+    "layer checks": 0.45
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "not_in_optimizer",
+   "seed": 2,
+   "test_accuracy": 0.9647,
+   "twin_accuracy": 0.9395,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": 20,
+    "ideal loss curve": 85
+   },
+   "raised_by": {
+    "layer checks": [
+     "Layer update"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.0625,
+    "layer checks": 0.475
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "not_in_optimizer",
+   "seed": 3,
+   "test_accuracy": 0.9597,
+   "twin_accuracy": 0.9622,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": 20,
+    "ideal loss curve": null
+   },
+   "raised_by": {
+    "layer checks": [
+     "Layer update"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.0375,
+    "layer checks": 0.45
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "not_in_optimizer",
+   "seed": 4,
+   "test_accuracy": 0.9673,
+   "twin_accuracy": 0.9723,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": 20,
+    "ideal loss curve": null
+   },
+   "raised_by": {
+    "layer checks": [
+     "Layer update"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.0625,
+    "layer checks": 0.45
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "not_in_optimizer",
+   "seed": 5,
+   "test_accuracy": 0.9824,
+   "twin_accuracy": 0.9798,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": 20,
+    "ideal loss curve": null
+   },
+   "raised_by": {
+    "layer checks": [
+     "Layer update"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.0875,
+    "layer checks": 0.45
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "not_in_optimizer",
+   "seed": 6,
+   "test_accuracy": 0.9698,
+   "twin_accuracy": 0.9824,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": 20,
+    "ideal loss curve": 30
+   },
+   "raised_by": {
+    "layer checks": [
+     "Layer update"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.0375,
+    "layer checks": 0.45
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "not_in_optimizer",
+   "seed": 7,
+   "test_accuracy": 0.9698,
+   "twin_accuracy": 0.9773,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": 20,
+    "ideal loss curve": null
+   },
+   "raised_by": {
+    "layer checks": [
+     "Layer update"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.0625,
+    "layer checks": 0.45
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "not_in_optimizer",
+   "seed": 8,
+   "test_accuracy": 0.9748,
+   "twin_accuracy": 0.9723,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": 20,
+    "ideal loss curve": null
+   },
+   "raised_by": {
+    "layer checks": [
+     "Layer update"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.075,
+    "layer checks": 0.45
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "not_in_optimizer",
+   "seed": 9,
+   "test_accuracy": 0.9471,
+   "twin_accuracy": 0.9673,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": 20,
+    "ideal loss curve": null
+   },
+   "raised_by": {
+    "layer checks": [
+     "Layer update"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.075,
+    "layer checks": 0.45
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "weight_blowup",
+   "seed": 0,
+   "test_accuracy": 0.0856,
+   "twin_accuracy": 0.9723,
+   "delay": {
+    "loss rule": 10,
+    "loss checks": 10,
+    "gradient check": 5,
+    "layer checks": 10,
+    "ideal loss curve": 5
+   },
+   "raised_by": {
+    "loss checks": [
+     "Loss trend"
+    ],
+    "gradient check": [
+     "Gradient norm"
+    ],
+    "layer checks": [
+     "Inactive units"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0.2625,
+    "loss checks": 0.3125,
+    "gradient check": 0.075,
+    "layer checks": 0.475
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "weight_blowup",
+   "seed": 1,
+   "test_accuracy": 0.0856,
+   "twin_accuracy": 0.9597,
+   "delay": {
+    "loss rule": 5,
+    "loss checks": 5,
+    "gradient check": 0,
+    "layer checks": 10,
+    "ideal loss curve": 0
+   },
+   "raised_by": {
+    "loss checks": [
+     "Loss trend"
+    ],
+    "gradient check": [
+     "Gradient norm"
+    ],
+    "layer checks": [
+     "Inactive units"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0.275,
+    "loss checks": 0.4,
+    "gradient check": 0.0875,
+    "layer checks": 0.475
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "weight_blowup",
+   "seed": 2,
+   "test_accuracy": 0.1033,
+   "twin_accuracy": 0.9395,
+   "delay": {
+    "loss rule": 5,
+    "loss checks": 25,
+    "gradient check": 0,
+    "layer checks": 10,
+    "ideal loss curve": 0
+   },
+   "raised_by": {
+    "loss checks": [
+     "Loss trend"
+    ],
+    "gradient check": [
+     "Gradient norm"
+    ],
+    "layer checks": [
+     "Inactive units"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0.275,
+    "loss checks": 0.3875,
+    "gradient check": 0.1,
+    "layer checks": 0.5
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "weight_blowup",
+   "seed": 3,
+   "test_accuracy": 0.5793,
+   "twin_accuracy": 0.9622,
+   "delay": {
+    "loss rule": 5,
+    "loss checks": 5,
+    "gradient check": 0,
+    "layer checks": 5,
+    "ideal loss curve": 0
+   },
+   "raised_by": {
+    "loss checks": [
+     "Loss trend"
+    ],
+    "gradient check": [
+     "Gradient norm"
+    ],
+    "layer checks": [
+     "Inactive units"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0.2625,
+    "loss checks": 0.275,
+    "gradient check": 0.0875,
+    "layer checks": 0.4875
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "weight_blowup",
+   "seed": 4,
+   "test_accuracy": 0.0856,
+   "twin_accuracy": 0.9723,
+   "delay": {
+    "loss rule": 5,
+    "loss checks": 5,
+    "gradient check": 0,
+    "layer checks": 10,
+    "ideal loss curve": 0
+   },
+   "raised_by": {
+    "loss checks": [
+     "Loss trend"
+    ],
+    "gradient check": [
+     "Gradient norm"
+    ],
+    "layer checks": [
+     "Inactive units"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0.2625,
+    "loss checks": 0.3125,
+    "gradient check": 0.1,
+    "layer checks": 0.475
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "weight_blowup",
+   "seed": 5,
+   "test_accuracy": 0.0856,
+   "twin_accuracy": 0.9798,
+   "delay": {
+    "loss rule": 5,
+    "loss checks": 5,
+    "gradient check": 5,
+    "layer checks": 5,
+    "ideal loss curve": 5
+   },
+   "raised_by": {
+    "loss checks": [
+     "Loss trend"
+    ],
+    "gradient check": [
+     "Gradient norm"
+    ],
+    "layer checks": [
+     "Inactive units"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0.275,
+    "loss checks": 0.2625,
+    "gradient check": 0.1125,
+    "layer checks": 0.4875
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "weight_blowup",
+   "seed": 6,
+   "test_accuracy": 0.0856,
+   "twin_accuracy": 0.9824,
+   "delay": {
+    "loss rule": 5,
+    "loss checks": 5,
+    "gradient check": 5,
+    "layer checks": 5,
+    "ideal loss curve": 5
+   },
+   "raised_by": {
+    "loss checks": [
+     "Loss trend"
+    ],
+    "gradient check": [
+     "Gradient norm"
+    ],
+    "layer checks": [
+     "Inactive units"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0.275,
+    "loss checks": 0.3125,
+    "gradient check": 0.05,
+    "layer checks": 0.4875
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "weight_blowup",
+   "seed": 7,
+   "test_accuracy": 0.0781,
+   "twin_accuracy": 0.9773,
+   "delay": {
+    "loss rule": 5,
+    "loss checks": 5,
+    "gradient check": 0,
+    "layer checks": 10,
+    "ideal loss curve": 0
+   },
+   "raised_by": {
+    "loss checks": [
+     "Loss trend"
+    ],
+    "gradient check": [
+     "Gradient norm"
+    ],
+    "layer checks": [
+     "Inactive units"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0.275,
+    "loss checks": 0.325,
+    "gradient check": 0.0875,
+    "layer checks": 0.475
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "weight_blowup",
+   "seed": 8,
+   "test_accuracy": 0.9471,
+   "twin_accuracy": 0.9723,
+   "delay": {
+    "loss rule": 5,
+    "loss checks": 25,
+    "gradient check": 0,
+    "layer checks": 10,
+    "ideal loss curve": 0
+   },
+   "raised_by": {
+    "loss checks": [
+     "Loss trend"
+    ],
+    "gradient check": [
+     "Gradient norm"
+    ],
+    "layer checks": [
+     "Inactive units"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0.15,
+    "loss checks": 0.2625,
+    "gradient check": 0.1375,
+    "layer checks": 0.475
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "weight_blowup",
+   "seed": 9,
+   "test_accuracy": 0.1033,
+   "twin_accuracy": 0.9673,
+   "delay": {
+    "loss rule": 5,
+    "loss checks": 5,
+    "gradient check": 5,
+    "layer checks": 5,
+    "ideal loss curve": 5
+   },
+   "raised_by": {
+    "loss checks": [
+     "Loss trend"
+    ],
+    "gradient check": [
+     "Gradient norm"
+    ],
+    "layer checks": [
+     "Inactive units"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0.275,
+    "loss checks": 0.25,
+    "gradient check": 0.0875,
+    "layer checks": 0.4875
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "inf_input",
+   "seed": 0,
+   "test_accuracy": 0.0856,
+   "twin_accuracy": 0.9723,
+   "delay": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0,
+    "layer checks": 0,
+    "ideal loss curve": 0
+   },
+   "raised_by": {
+    "loss checks": [
+     "Loss"
+    ],
+    "gradient check": [
+     "Gradient norm"
+    ],
+    "layer checks": [
+     "Layer values"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0.5,
+    "loss checks": 0.4875,
+    "gradient check": 0.55,
+    "layer checks": 0.5
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "inf_input",
+   "seed": 1,
+   "test_accuracy": 0.0856,
+   "twin_accuracy": 0.9597,
+   "delay": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0,
+    "layer checks": 0,
+    "ideal loss curve": 0
+   },
+   "raised_by": {
+    "loss checks": [
+     "Loss"
+    ],
+    "gradient check": [
+     "Gradient norm"
+    ],
+    "layer checks": [
+     "Layer values"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0.5,
+    "loss checks": 0.4875,
+    "gradient check": 0.5625,
+    "layer checks": 0.5
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "inf_input",
+   "seed": 2,
+   "test_accuracy": 0.0856,
+   "twin_accuracy": 0.9395,
+   "delay": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0,
+    "layer checks": 0,
+    "ideal loss curve": 0
+   },
+   "raised_by": {
+    "loss checks": [
+     "Loss"
+    ],
+    "gradient check": [
+     "Gradient norm"
+    ],
+    "layer checks": [
+     "Layer values"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0.5,
+    "loss checks": 0.4875,
+    "gradient check": 0.5625,
+    "layer checks": 0.525
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "inf_input",
+   "seed": 3,
+   "test_accuracy": 0.0856,
+   "twin_accuracy": 0.9622,
+   "delay": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0,
+    "layer checks": 0,
+    "ideal loss curve": 0
+   },
+   "raised_by": {
+    "loss checks": [
+     "Loss"
+    ],
+    "gradient check": [
+     "Gradient norm"
+    ],
+    "layer checks": [
+     "Layer values"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0.5,
+    "loss checks": 0.4875,
+    "gradient check": 0.5375,
+    "layer checks": 0.5
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "inf_input",
+   "seed": 4,
+   "test_accuracy": 0.0856,
+   "twin_accuracy": 0.9723,
+   "delay": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0,
+    "layer checks": 0,
+    "ideal loss curve": 0
+   },
+   "raised_by": {
+    "loss checks": [
+     "Loss"
+    ],
+    "gradient check": [
+     "Gradient norm"
+    ],
+    "layer checks": [
+     "Layer values"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0.5,
+    "loss checks": 0.4875,
+    "gradient check": 0.5625,
+    "layer checks": 0.5
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "inf_input",
+   "seed": 5,
+   "test_accuracy": 0.0856,
+   "twin_accuracy": 0.9798,
+   "delay": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0,
+    "layer checks": 0,
+    "ideal loss curve": 0
+   },
+   "raised_by": {
+    "loss checks": [
+     "Loss"
+    ],
+    "gradient check": [
+     "Gradient norm"
+    ],
+    "layer checks": [
+     "Layer values"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0.5,
+    "loss checks": 0.4875,
+    "gradient check": 0.5875,
+    "layer checks": 0.5
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "inf_input",
+   "seed": 6,
+   "test_accuracy": 0.0856,
+   "twin_accuracy": 0.9824,
+   "delay": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0,
+    "layer checks": 0,
+    "ideal loss curve": 0
+   },
+   "raised_by": {
+    "loss checks": [
+     "Loss"
+    ],
+    "gradient check": [
+     "Gradient norm"
+    ],
+    "layer checks": [
+     "Layer values"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0.5,
+    "loss checks": 0.4875,
+    "gradient check": 0.5375,
+    "layer checks": 0.5
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "inf_input",
+   "seed": 7,
+   "test_accuracy": 0.0856,
+   "twin_accuracy": 0.9773,
+   "delay": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0,
+    "layer checks": 0,
+    "ideal loss curve": 0
+   },
+   "raised_by": {
+    "loss checks": [
+     "Loss"
+    ],
+    "gradient check": [
+     "Gradient norm"
+    ],
+    "layer checks": [
+     "Layer values"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0.5,
+    "loss checks": 0.4875,
+    "gradient check": 0.5625,
+    "layer checks": 0.5
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "inf_input",
+   "seed": 8,
+   "test_accuracy": 0.0856,
+   "twin_accuracy": 0.9723,
+   "delay": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0,
+    "layer checks": 0,
+    "ideal loss curve": 0
+   },
+   "raised_by": {
+    "loss checks": [
+     "Loss"
+    ],
+    "gradient check": [
+     "Gradient norm"
+    ],
+    "layer checks": [
+     "Layer values"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0.5,
+    "loss checks": 0.4875,
+    "gradient check": 0.575,
+    "layer checks": 0.5
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "inf_input",
+   "seed": 9,
+   "test_accuracy": 0.0856,
+   "twin_accuracy": 0.9673,
+   "delay": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0,
+    "layer checks": 0,
+    "ideal loss curve": 0
+   },
+   "raised_by": {
+    "loss checks": [
+     "Loss"
+    ],
+    "gradient check": [
+     "Gradient norm"
+    ],
+    "layer checks": [
+     "Layer values"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0.5,
+    "loss checks": 0.4875,
+    "gradient check": 0.575,
+    "layer checks": 0.5
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "random_labels",
+   "seed": 0,
+   "test_accuracy": 0.1058,
+   "twin_accuracy": 0.9723,
+   "delay": {
+    "loss rule": 0,
+    "loss checks": 15,
+    "gradient check": 0,
+    "layer checks": 10,
+    "ideal loss curve": 0
+   },
+   "raised_by": {
+    "loss checks": [
+     "Loss trend"
+    ],
+    "gradient check": [
+     "Gradient norm"
+    ],
+    "layer checks": [
+     "Inactive units"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0.275,
+    "loss checks": 0.3875,
+    "gradient check": 0.0625,
+    "layer checks": 0.475
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "random_labels",
+   "seed": 1,
+   "test_accuracy": 0.0957,
+   "twin_accuracy": 0.9597,
+   "delay": {
+    "loss rule": 0,
+    "loss checks": 15,
+    "gradient check": 0,
+    "layer checks": 10,
+    "ideal loss curve": 0
+   },
+   "raised_by": {
+    "loss checks": [
+     "Loss trend"
+    ],
+    "gradient check": [
+     "Gradient norm"
+    ],
+    "layer checks": [
+     "Inactive units"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0.275,
+    "loss checks": 0.4,
+    "gradient check": 0.075,
+    "layer checks": 0.475
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "random_labels",
+   "seed": 2,
+   "test_accuracy": 0.1033,
+   "twin_accuracy": 0.9395,
+   "delay": {
+    "loss rule": 0,
+    "loss checks": 20,
+    "gradient check": 0,
+    "layer checks": 5,
+    "ideal loss curve": 0
+   },
+   "raised_by": {
+    "loss checks": [
+     "Loss trend"
+    ],
+    "gradient check": [
+     "Gradient norm"
+    ],
+    "layer checks": [
+     "Inactive units"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0.275,
+    "loss checks": 0.3875,
+    "gradient check": 0.075,
+    "layer checks": 0.5125
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "random_labels",
+   "seed": 3,
+   "test_accuracy": 0.0957,
+   "twin_accuracy": 0.9622,
+   "delay": {
+    "loss rule": 0,
+    "loss checks": 15,
+    "gradient check": 0,
+    "layer checks": 10,
+    "ideal loss curve": 0
+   },
+   "raised_by": {
+    "loss checks": [
+     "Loss trend"
+    ],
+    "gradient check": [
+     "Gradient norm"
+    ],
+    "layer checks": [
+     "Inactive units"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0.275,
+    "loss checks": 0.4,
+    "gradient check": 0.05,
+    "layer checks": 0.475
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "random_labels",
+   "seed": 4,
+   "test_accuracy": 0.1083,
+   "twin_accuracy": 0.9723,
+   "delay": {
+    "loss rule": 0,
+    "loss checks": 20,
+    "gradient check": 0,
+    "layer checks": 10,
+    "ideal loss curve": 0
+   },
+   "raised_by": {
+    "loss checks": [
+     "Loss trend"
+    ],
+    "gradient check": [
+     "Gradient norm"
+    ],
+    "layer checks": [
+     "Inactive units"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0.275,
+    "loss checks": 0.3875,
+    "gradient check": 0.075,
+    "layer checks": 0.475
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "random_labels",
+   "seed": 5,
+   "test_accuracy": 0.1033,
+   "twin_accuracy": 0.9798,
+   "delay": {
+    "loss rule": 0,
+    "loss checks": 15,
+    "gradient check": 0,
+    "layer checks": 10,
+    "ideal loss curve": 0
+   },
+   "raised_by": {
+    "loss checks": [
+     "Loss trend"
+    ],
+    "gradient check": [
+     "Gradient norm"
+    ],
+    "layer checks": [
+     "Inactive units"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0.275,
+    "loss checks": 0.3875,
+    "gradient check": 0.1,
+    "layer checks": 0.475
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "random_labels",
+   "seed": 6,
+   "test_accuracy": 0.1058,
+   "twin_accuracy": 0.9824,
+   "delay": {
+    "loss rule": 0,
+    "loss checks": 15,
+    "gradient check": 0,
+    "layer checks": 10,
+    "ideal loss curve": 0
+   },
+   "raised_by": {
+    "loss checks": [
+     "Loss trend"
+    ],
+    "gradient check": [
+     "Gradient norm"
+    ],
+    "layer checks": [
+     "Inactive units"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0.275,
+    "loss checks": 0.4,
+    "gradient check": 0.05,
+    "layer checks": 0.475
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "random_labels",
+   "seed": 7,
+   "test_accuracy": 0.1083,
+   "twin_accuracy": 0.9773,
+   "delay": {
+    "loss rule": 0,
+    "loss checks": 15,
+    "gradient check": 0,
+    "layer checks": 10,
+    "ideal loss curve": 0
+   },
+   "raised_by": {
+    "loss checks": [
+     "Loss trend"
+    ],
+    "gradient check": [
+     "Gradient norm"
+    ],
+    "layer checks": [
+     "Inactive units"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0.275,
+    "loss checks": 0.4,
+    "gradient check": 0.075,
+    "layer checks": 0.475
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "random_labels",
+   "seed": 8,
+   "test_accuracy": 0.1083,
+   "twin_accuracy": 0.9723,
+   "delay": {
+    "loss rule": 0,
+    "loss checks": 15,
+    "gradient check": 0,
+    "layer checks": 10,
+    "ideal loss curve": 0
+   },
+   "raised_by": {
+    "loss checks": [
+     "Loss trend"
+    ],
+    "gradient check": [
+     "Gradient norm"
+    ],
+    "layer checks": [
+     "Inactive units"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0.275,
+    "loss checks": 0.3875,
+    "gradient check": 0.0875,
+    "layer checks": 0.475
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "random_labels",
+   "seed": 9,
+   "test_accuracy": 0.1058,
+   "twin_accuracy": 0.9673,
+   "delay": {
+    "loss rule": 0,
+    "loss checks": 20,
+    "gradient check": 0,
+    "layer checks": 5,
+    "ideal loss curve": 0
+   },
+   "raised_by": {
+    "loss checks": [
+     "Loss trend"
+    ],
+    "gradient check": [
+     "Gradient norm"
+    ],
+    "layer checks": [
+     "Inactive units"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0.275,
+    "loss checks": 0.3875,
+    "gradient check": 0.0875,
+    "layer checks": 0.4875
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "vanishing",
+   "seed": 0,
+   "test_accuracy": 0.1083,
+   "twin_accuracy": 0.9723,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": 20,
+    "ideal loss curve": 50
+   },
+   "raised_by": {
+    "layer checks": [
+     "Layer update",
+     "Gradient flow"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0,
+    "layer checks": 0.95
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "vanishing",
+   "seed": 1,
+   "test_accuracy": 0.1033,
+   "twin_accuracy": 0.9597,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": 20,
+    "ideal loss curve": 50
+   },
+   "raised_by": {
+    "layer checks": [
+     "Layer update",
+     "Gradient flow"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0,
+    "layer checks": 0.95
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "vanishing",
+   "seed": 2,
+   "test_accuracy": 0.1058,
+   "twin_accuracy": 0.9395,
+   "delay": {
+    "loss rule": 60,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": 20,
+    "ideal loss curve": 60
+   },
+   "raised_by": {
+    "layer checks": [
+     "Layer update",
+     "Gradient flow"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0.0625,
+    "loss checks": 0,
+    "gradient check": 0,
+    "layer checks": 0.95
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "vanishing",
+   "seed": 3,
+   "test_accuracy": 0.1008,
+   "twin_accuracy": 0.9622,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": 20,
+    "ideal loss curve": 50
+   },
+   "raised_by": {
+    "layer checks": [
+     "Layer update",
+     "Gradient flow"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0,
+    "layer checks": 0.95
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "vanishing",
+   "seed": 4,
+   "test_accuracy": 0.1033,
+   "twin_accuracy": 0.9723,
+   "delay": {
+    "loss rule": 115,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": 20,
+    "ideal loss curve": 55
+   },
+   "raised_by": {
+    "layer checks": [
+     "Layer update",
+     "Gradient flow"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0.0125,
+    "loss checks": 0,
+    "gradient check": 0,
+    "layer checks": 0.95
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "vanishing",
+   "seed": 5,
+   "test_accuracy": 0.1033,
+   "twin_accuracy": 0.9798,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": 20,
+    "ideal loss curve": 50
+   },
+   "raised_by": {
+    "layer checks": [
+     "Layer update",
+     "Gradient flow"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0,
+    "layer checks": 0.95
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "vanishing",
+   "seed": 6,
+   "test_accuracy": 0.1008,
+   "twin_accuracy": 0.9824,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": 20,
+    "ideal loss curve": 50
+   },
+   "raised_by": {
+    "layer checks": [
+     "Layer update",
+     "Gradient flow"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0,
+    "layer checks": 0.95
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "vanishing",
+   "seed": 7,
+   "test_accuracy": 0.1033,
+   "twin_accuracy": 0.9773,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": 20,
+    "ideal loss curve": 50
+   },
+   "raised_by": {
+    "layer checks": [
+     "Layer update",
+     "Gradient flow"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0,
+    "layer checks": 0.95
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "vanishing",
+   "seed": 8,
+   "test_accuracy": 0.0957,
+   "twin_accuracy": 0.9723,
+   "delay": {
+    "loss rule": 80,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": 20,
+    "ideal loss curve": 55
+   },
+   "raised_by": {
+    "layer checks": [
+     "Layer update",
+     "Gradient flow"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0.05,
+    "loss checks": 0,
+    "gradient check": 0,
+    "layer checks": 0.95
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "vanishing",
+   "seed": 9,
+   "test_accuracy": 0.1033,
+   "twin_accuracy": 0.9673,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": 20,
+    "ideal loss curve": 55
+   },
+   "raised_by": {
+    "layer checks": [
+     "Layer update",
+     "Gradient flow"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0,
+    "layer checks": 0.95
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "dead_units",
+   "seed": 0,
+   "test_accuracy": 0.9824,
+   "twin_accuracy": 0.9824,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": 0
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.0125,
+    "layer checks": 0.9875
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "dead_units",
+   "seed": 1,
+   "test_accuracy": 0.9748,
+   "twin_accuracy": 0.9824,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": 0,
+    "ideal loss curve": 5
+   },
+   "raised_by": {
+    "layer checks": [
+     "Inactive units"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0,
+    "layer checks": 0.525
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "dead_units",
+   "seed": 2,
+   "test_accuracy": 0.9824,
+   "twin_accuracy": 0.9849,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": 5
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.0375,
+    "layer checks": 0.9875
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "dead_units",
+   "seed": 3,
+   "test_accuracy": 0.9849,
+   "twin_accuracy": 0.9849,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": 0
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.025,
+    "layer checks": 0.8125
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "dead_units",
+   "seed": 4,
+   "test_accuracy": 0.9849,
+   "twin_accuracy": 0.9874,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": 5
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.025,
+    "layer checks": 0.9875
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "dead_units",
+   "seed": 5,
+   "test_accuracy": 0.9849,
+   "twin_accuracy": 0.9874,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": 0,
+    "ideal loss curve": 0
+   },
+   "raised_by": {
+    "layer checks": [
+     "Inactive units"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0,
+    "layer checks": 0.5125
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "dead_units",
+   "seed": 6,
+   "test_accuracy": 0.9899,
+   "twin_accuracy": 0.9874,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": 0,
+    "ideal loss curve": 0
+   },
+   "raised_by": {
+    "layer checks": [
+     "Inactive units"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.0375,
+    "layer checks": 0.5875
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "dead_units",
+   "seed": 7,
+   "test_accuracy": 0.9874,
+   "twin_accuracy": 0.9849,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": 0
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.0375,
+    "layer checks": 0.9875
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "dead_units",
+   "seed": 8,
+   "test_accuracy": 0.9824,
+   "twin_accuracy": 0.9824,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": 0,
+    "ideal loss curve": 5
+   },
+   "raised_by": {
+    "layer checks": [
+     "Inactive units"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.025,
+    "layer checks": 0.85
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "dead_units",
+   "seed": 9,
+   "test_accuracy": 0.9849,
+   "twin_accuracy": 0.9824,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": 0
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.05,
+    "layer checks": 0.9875
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "lr_jump",
+   "seed": 0,
+   "test_accuracy": 0.932,
+   "twin_accuracy": 0.9824,
+   "delay": {
+    "loss rule": 5,
+    "loss checks": 15,
+    "gradient check": 5,
+    "layer checks": null,
+    "ideal loss curve": 5
+   },
+   "raised_by": {
+    "loss checks": [
+     "Loss trend"
+    ],
+    "gradient check": [
+     "Gradient norm"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0.225,
+    "loss checks": 0.3,
+    "gradient check": 0.025,
+    "layer checks": 0.9875
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "lr_jump",
+   "seed": 1,
+   "test_accuracy": 0.0856,
+   "twin_accuracy": 0.9824,
+   "delay": {
+    "loss rule": 5,
+    "loss checks": 15,
+    "gradient check": null,
+    "layer checks": 5,
+    "ideal loss curve": 5
+   },
+   "raised_by": {
+    "loss checks": [
+     "Loss trend"
+    ],
+    "layer checks": [
+     "Inactive units"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0.275,
+    "loss checks": 0.45,
+    "gradient check": 0,
+    "layer checks": 0.5125
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "lr_jump",
+   "seed": 2,
+   "test_accuracy": 0.932,
+   "twin_accuracy": 0.9849,
+   "delay": {
+    "loss rule": 5,
+    "loss checks": 20,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": 5
+   },
+   "raised_by": {
+    "loss checks": [
+     "Loss trend"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0.1875,
+    "loss checks": 0.2875,
+    "gradient check": 0.0375,
+    "layer checks": 0.9875
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "lr_jump",
+   "seed": 3,
+   "test_accuracy": 0.932,
+   "twin_accuracy": 0.9849,
+   "delay": {
+    "loss rule": 5,
+    "loss checks": 20,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": 5
+   },
+   "raised_by": {
+    "loss checks": [
+     "Loss trend"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0.175,
+    "loss checks": 0.275,
+    "gradient check": 0.025,
+    "layer checks": 0.8125
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "lr_jump",
+   "seed": 4,
+   "test_accuracy": 0.9295,
+   "twin_accuracy": 0.9874,
+   "delay": {
+    "loss rule": 5,
+    "loss checks": 20,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": 5
+   },
+   "raised_by": {
+    "loss checks": [
+     "Loss trend"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0.175,
+    "loss checks": 0.275,
+    "gradient check": 0.025,
+    "layer checks": 0.9875
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "lr_jump",
+   "seed": 5,
+   "test_accuracy": 0.9673,
+   "twin_accuracy": 0.9874,
+   "delay": {
+    "loss rule": 5,
+    "loss checks": 15,
+    "gradient check": 15,
+    "layer checks": 5,
+    "ideal loss curve": 5
+   },
+   "raised_by": {
+    "loss checks": [
+     "Loss trend"
+    ],
+    "gradient check": [
+     "Gradient norm"
+    ],
+    "layer checks": [
+     "Inactive units"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0.175,
+    "loss checks": 0.275,
+    "gradient check": 0.0125,
+    "layer checks": 0.5
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "lr_jump",
+   "seed": 6,
+   "test_accuracy": 0.9169,
+   "twin_accuracy": 0.9874,
+   "delay": {
+    "loss rule": 5,
+    "loss checks": 15,
+    "gradient check": null,
+    "layer checks": 5,
+    "ideal loss curve": 5
+   },
+   "raised_by": {
+    "loss checks": [
+     "Loss trend"
+    ],
+    "layer checks": [
+     "Inactive units"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0.2,
+    "loss checks": 0.3,
+    "gradient check": 0.0375,
+    "layer checks": 0.575
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "lr_jump",
+   "seed": 7,
+   "test_accuracy": 0.9219,
+   "twin_accuracy": 0.9849,
+   "delay": {
+    "loss rule": 5,
+    "loss checks": 20,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": 5
+   },
+   "raised_by": {
+    "loss checks": [
+     "Loss trend"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0.1625,
+    "loss checks": 0.2625,
+    "gradient check": 0.0375,
+    "layer checks": 0.9875
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "lr_jump",
+   "seed": 8,
+   "test_accuracy": 0.0957,
+   "twin_accuracy": 0.9824,
+   "delay": {
+    "loss rule": 5,
+    "loss checks": 15,
+    "gradient check": null,
+    "layer checks": 5,
+    "ideal loss curve": 5
+   },
+   "raised_by": {
+    "loss checks": [
+     "Loss trend"
+    ],
+    "layer checks": [
+     "Inactive units"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0.275,
+    "loss checks": 0.45,
+    "gradient check": 0.025,
+    "layer checks": 0.8375
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "lr_jump",
+   "seed": 9,
+   "test_accuracy": 0.9471,
+   "twin_accuracy": 0.9824,
+   "delay": {
+    "loss rule": 5,
+    "loss checks": 15,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": 5
+   },
+   "raised_by": {
+    "loss checks": [
+     "Loss trend"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0.2625,
+    "loss checks": 0.3,
+    "gradient check": 0.05,
+    "layer checks": 0.9875
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "frozen_layer",
+   "seed": 0,
+   "test_accuracy": 0.9773,
+   "twin_accuracy": 0.9824,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": null
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.0125,
+    "layer checks": 0.9875
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "frozen_layer",
+   "seed": 1,
+   "test_accuracy": 0.9824,
+   "twin_accuracy": 0.9824,
+   "delay": {
+    "loss rule": 150,
+    "loss checks": 185,
+    "gradient check": null,
+    "layer checks": 20,
+    "ideal loss curve": null
+   },
+   "raised_by": {
+    "loss checks": [
+     "Loss trend"
+    ],
+    "layer checks": [
+     "Layer gradient"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0.125,
+    "loss checks": 0.0375,
+    "gradient check": 0,
+    "layer checks": 0.475
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "frozen_layer",
+   "seed": 2,
+   "test_accuracy": 0.9798,
+   "twin_accuracy": 0.9849,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": null
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.0375,
+    "layer checks": 0.9875
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "frozen_layer",
+   "seed": 3,
+   "test_accuracy": 0.9798,
+   "twin_accuracy": 0.9849,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": null
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.025,
+    "layer checks": 0.8125
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "frozen_layer",
+   "seed": 4,
+   "test_accuracy": 0.9849,
+   "twin_accuracy": 0.9874,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": null
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.025,
+    "layer checks": 0.9875
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "frozen_layer",
+   "seed": 5,
+   "test_accuracy": 0.9849,
+   "twin_accuracy": 0.9874,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": 20,
+    "ideal loss curve": null
+   },
+   "raised_by": {
+    "layer checks": [
+     "Layer gradient"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0,
+    "layer checks": 0.4625
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "frozen_layer",
+   "seed": 6,
+   "test_accuracy": 0.9849,
+   "twin_accuracy": 0.9874,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": 20,
+    "ideal loss curve": null
+   },
+   "raised_by": {
+    "layer checks": [
+     "Layer gradient"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.0375,
+    "layer checks": 0.5375
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "frozen_layer",
+   "seed": 7,
+   "test_accuracy": 0.9899,
+   "twin_accuracy": 0.9849,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": null
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.0375,
+    "layer checks": 0.9875
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "frozen_layer",
+   "seed": 8,
+   "test_accuracy": 0.9773,
+   "twin_accuracy": 0.9824,
+   "delay": {
+    "loss rule": 190,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": 20,
+    "ideal loss curve": null
+   },
+   "raised_by": {
+    "layer checks": [
+     "Layer gradient"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0.0125,
+    "loss checks": 0,
+    "gradient check": 0.025,
+    "layer checks": 0.8
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "frozen_layer",
+   "seed": 9,
+   "test_accuracy": 0.9824,
+   "twin_accuracy": 0.9824,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": null
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.05,
+    "layer checks": 0.9875
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "not_in_optimizer",
+   "seed": 0,
+   "test_accuracy": 0.9773,
+   "twin_accuracy": 0.9824,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": null
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.0125,
+    "layer checks": 0.9875
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "not_in_optimizer",
+   "seed": 1,
+   "test_accuracy": 0.9824,
+   "twin_accuracy": 0.9824,
+   "delay": {
+    "loss rule": 150,
+    "loss checks": 185,
+    "gradient check": null,
+    "layer checks": 20,
+    "ideal loss curve": null
+   },
+   "raised_by": {
+    "loss checks": [
+     "Loss trend"
+    ],
+    "layer checks": [
+     "Layer update"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0.125,
+    "loss checks": 0.0375,
+    "gradient check": 0,
+    "layer checks": 0.475
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "not_in_optimizer",
+   "seed": 2,
+   "test_accuracy": 0.9798,
+   "twin_accuracy": 0.9849,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": null
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.0375,
+    "layer checks": 0.9875
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "not_in_optimizer",
+   "seed": 3,
+   "test_accuracy": 0.9798,
+   "twin_accuracy": 0.9849,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": null
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.025,
+    "layer checks": 0.8125
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "not_in_optimizer",
+   "seed": 4,
+   "test_accuracy": 0.9849,
+   "twin_accuracy": 0.9874,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": null
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.025,
+    "layer checks": 0.9875
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "not_in_optimizer",
+   "seed": 5,
+   "test_accuracy": 0.9849,
+   "twin_accuracy": 0.9874,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": 20,
+    "ideal loss curve": null
+   },
+   "raised_by": {
+    "layer checks": [
+     "Layer update"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0,
+    "layer checks": 0.4625
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "not_in_optimizer",
+   "seed": 6,
+   "test_accuracy": 0.9849,
+   "twin_accuracy": 0.9874,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": 20,
+    "ideal loss curve": null
+   },
+   "raised_by": {
+    "layer checks": [
+     "Layer update"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.0375,
+    "layer checks": 0.5375
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "not_in_optimizer",
+   "seed": 7,
+   "test_accuracy": 0.9899,
+   "twin_accuracy": 0.9849,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": null
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.0375,
+    "layer checks": 0.9875
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "not_in_optimizer",
+   "seed": 8,
+   "test_accuracy": 0.9773,
+   "twin_accuracy": 0.9824,
+   "delay": {
+    "loss rule": 190,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": 20,
+    "ideal loss curve": null
+   },
+   "raised_by": {
+    "layer checks": [
+     "Layer update"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0.0125,
+    "loss checks": 0,
+    "gradient check": 0.025,
+    "layer checks": 0.8
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "not_in_optimizer",
+   "seed": 9,
+   "test_accuracy": 0.9824,
+   "twin_accuracy": 0.9824,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": null
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.05,
+    "layer checks": 0.9875
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "weight_blowup",
+   "seed": 0,
+   "test_accuracy": 0.9824,
+   "twin_accuracy": 0.9824,
+   "delay": {
+    "loss rule": 10,
+    "loss checks": null,
+    "gradient check": 0,
+    "layer checks": null,
+    "ideal loss curve": 0
+   },
+   "raised_by": {
+    "gradient check": [
+     "Gradient norm"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0.025,
+    "loss checks": 0,
+    "gradient check": 0.0625,
+    "layer checks": 0.5125
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "weight_blowup",
+   "seed": 1,
+   "test_accuracy": 0.9874,
+   "twin_accuracy": 0.9824,
+   "delay": {
+    "loss rule": 15,
+    "loss checks": null,
+    "gradient check": 5,
+    "layer checks": null,
+    "ideal loss curve": 5
+   },
+   "raised_by": {
+    "gradient check": [
+     "Gradient norm"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0.0125,
+    "loss checks": 0,
+    "gradient check": 0.025,
+    "layer checks": 0.025
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "weight_blowup",
+   "seed": 2,
+   "test_accuracy": 0.9824,
+   "twin_accuracy": 0.9849,
+   "delay": {
+    "loss rule": 5,
+    "loss checks": 30,
+    "gradient check": 0,
+    "layer checks": null,
+    "ideal loss curve": 0
+   },
+   "raised_by": {
+    "loss checks": [
+     "Loss trend"
+    ],
+    "gradient check": [
+     "Gradient norm"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0.05,
+    "loss checks": 0.1625,
+    "gradient check": 0.075,
+    "layer checks": 0.5125
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "weight_blowup",
+   "seed": 3,
+   "test_accuracy": 0.9874,
+   "twin_accuracy": 0.9849,
+   "delay": {
+    "loss rule": 5,
+    "loss checks": 30,
+    "gradient check": 0,
+    "layer checks": null,
+    "ideal loss curve": 0
+   },
+   "raised_by": {
+    "loss checks": [
+     "Loss trend"
+    ],
+    "gradient check": [
+     "Gradient norm"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0.05,
+    "loss checks": 0.125,
+    "gradient check": 0.0625,
+    "layer checks": 0.3375
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "weight_blowup",
+   "seed": 4,
+   "test_accuracy": 0.9849,
+   "twin_accuracy": 0.9874,
+   "delay": {
+    "loss rule": 0,
+    "loss checks": null,
+    "gradient check": 0,
+    "layer checks": 50,
+    "ideal loss curve": 0
+   },
+   "raised_by": {
+    "gradient check": [
+     "Gradient norm"
+    ],
+    "layer checks": [
+     "Inactive units"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0.05,
+    "loss checks": 0,
+    "gradient check": 0.05,
+    "layer checks": 0.6
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "weight_blowup",
+   "seed": 5,
+   "test_accuracy": 0.9924,
+   "twin_accuracy": 0.9874,
+   "delay": {
+    "loss rule": 5,
+    "loss checks": 35,
+    "gradient check": 5,
+    "layer checks": null,
+    "ideal loss curve": 5
+   },
+   "raised_by": {
+    "loss checks": [
+     "Loss trend"
+    ],
+    "gradient check": [
+     "Gradient norm"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0.0375,
+    "loss checks": 0.075,
+    "gradient check": 0.025,
+    "layer checks": 0.0125
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "weight_blowup",
+   "seed": 6,
+   "test_accuracy": 0.9874,
+   "twin_accuracy": 0.9874,
+   "delay": {
+    "loss rule": 10,
+    "loss checks": null,
+    "gradient check": 0,
+    "layer checks": null,
+    "ideal loss curve": 5
+   },
+   "raised_by": {
+    "gradient check": [
+     "Gradient norm"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0.05,
+    "loss checks": 0,
+    "gradient check": 0.075,
+    "layer checks": 0.0875
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "weight_blowup",
+   "seed": 7,
+   "test_accuracy": 0.9798,
+   "twin_accuracy": 0.9849,
+   "delay": {
+    "loss rule": 15,
+    "loss checks": 55,
+    "gradient check": 0,
+    "layer checks": 75,
+    "ideal loss curve": 5
+   },
+   "raised_by": {
+    "loss checks": [
+     "Loss trend"
+    ],
+    "gradient check": [
+     "Gradient norm"
+    ],
+    "layer checks": [
+     "Inactive units"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0.0375,
+    "loss checks": 0.0625,
+    "gradient check": 0.0875,
+    "layer checks": 0.85
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "weight_blowup",
+   "seed": 8,
+   "test_accuracy": 0.9874,
+   "twin_accuracy": 0.9824,
+   "delay": {
+    "loss rule": 10,
+    "loss checks": null,
+    "gradient check": 5,
+    "layer checks": null,
+    "ideal loss curve": 5
+   },
+   "raised_by": {
+    "gradient check": [
+     "Gradient norm"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0.0375,
+    "loss checks": 0,
+    "gradient check": 0.05,
+    "layer checks": 0.35
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "weight_blowup",
+   "seed": 9,
+   "test_accuracy": 0.9824,
+   "twin_accuracy": 0.9824,
+   "delay": {
+    "loss rule": 5,
+    "loss checks": 65,
+    "gradient check": 0,
+    "layer checks": null,
+    "ideal loss curve": 5
+   },
+   "raised_by": {
+    "loss checks": [
+     "Loss trend"
+    ],
+    "gradient check": [
+     "Gradient norm"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0.0625,
+    "loss checks": 0.0125,
+    "gradient check": 0.075,
+    "layer checks": 0.5125
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "inf_input",
+   "seed": 0,
+   "test_accuracy": 0.0856,
+   "twin_accuracy": 0.9824,
+   "delay": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0,
+    "layer checks": null,
+    "ideal loss curve": 0
+   },
+   "raised_by": {
+    "loss checks": [
+     "Loss"
+    ],
+    "gradient check": [
+     "Gradient norm"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0.5,
+    "loss checks": 0.4875,
+    "gradient check": 0.5125,
+    "layer checks": 0.9875
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "inf_input",
+   "seed": 1,
+   "test_accuracy": 0.0856,
+   "twin_accuracy": 0.9824,
+   "delay": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0,
+    "layer checks": 0,
+    "ideal loss curve": 0
+   },
+   "raised_by": {
+    "loss checks": [
+     "Loss"
+    ],
+    "gradient check": [
+     "Gradient norm"
+    ],
+    "layer checks": [
+     "Layer values"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0.5,
+    "loss checks": 0.4875,
+    "gradient check": 0.5,
+    "layer checks": 0.525
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "inf_input",
+   "seed": 2,
+   "test_accuracy": 0.0856,
+   "twin_accuracy": 0.9849,
+   "delay": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0,
+    "layer checks": null,
+    "ideal loss curve": 0
+   },
+   "raised_by": {
+    "loss checks": [
+     "Loss"
+    ],
+    "gradient check": [
+     "Gradient norm"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0.5,
+    "loss checks": 0.4875,
+    "gradient check": 0.5375,
+    "layer checks": 0.9875
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "inf_input",
+   "seed": 3,
+   "test_accuracy": 0.0856,
+   "twin_accuracy": 0.9849,
+   "delay": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0,
+    "layer checks": null,
+    "ideal loss curve": 0
+   },
+   "raised_by": {
+    "loss checks": [
+     "Loss"
+    ],
+    "gradient check": [
+     "Gradient norm"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0.5,
+    "loss checks": 0.4875,
+    "gradient check": 0.525,
+    "layer checks": 0.8125
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "inf_input",
+   "seed": 4,
+   "test_accuracy": 0.0856,
+   "twin_accuracy": 0.9874,
+   "delay": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0,
+    "layer checks": null,
+    "ideal loss curve": 0
+   },
+   "raised_by": {
+    "loss checks": [
+     "Loss"
+    ],
+    "gradient check": [
+     "Gradient norm"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0.5,
+    "loss checks": 0.4875,
+    "gradient check": 0.525,
+    "layer checks": 0.9875
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "inf_input",
+   "seed": 5,
+   "test_accuracy": 0.0856,
+   "twin_accuracy": 0.9874,
+   "delay": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0,
+    "layer checks": 0,
+    "ideal loss curve": 0
+   },
+   "raised_by": {
+    "loss checks": [
+     "Loss"
+    ],
+    "gradient check": [
+     "Gradient norm"
+    ],
+    "layer checks": [
+     "Layer values"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0.5,
+    "loss checks": 0.4875,
+    "gradient check": 0.5,
+    "layer checks": 0.5125
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "inf_input",
+   "seed": 6,
+   "test_accuracy": 0.0856,
+   "twin_accuracy": 0.9874,
+   "delay": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0,
+    "layer checks": 0,
+    "ideal loss curve": 0
+   },
+   "raised_by": {
+    "loss checks": [
+     "Loss"
+    ],
+    "gradient check": [
+     "Gradient norm"
+    ],
+    "layer checks": [
+     "Layer values"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0.5,
+    "loss checks": 0.4875,
+    "gradient check": 0.5375,
+    "layer checks": 0.5875
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "inf_input",
+   "seed": 7,
+   "test_accuracy": 0.0856,
+   "twin_accuracy": 0.9849,
+   "delay": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0,
+    "layer checks": null,
+    "ideal loss curve": 0
+   },
+   "raised_by": {
+    "loss checks": [
+     "Loss"
+    ],
+    "gradient check": [
+     "Gradient norm"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0.5,
+    "loss checks": 0.4875,
+    "gradient check": 0.5375,
+    "layer checks": 0.9875
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "inf_input",
+   "seed": 8,
+   "test_accuracy": 0.0856,
+   "twin_accuracy": 0.9824,
+   "delay": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0,
+    "layer checks": 0,
+    "ideal loss curve": 0
+   },
+   "raised_by": {
+    "loss checks": [
+     "Loss"
+    ],
+    "gradient check": [
+     "Gradient norm"
+    ],
+    "layer checks": [
+     "Layer values"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0.5,
+    "loss checks": 0.4875,
+    "gradient check": 0.525,
+    "layer checks": 0.85
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "inf_input",
+   "seed": 9,
+   "test_accuracy": 0.0856,
+   "twin_accuracy": 0.9824,
+   "delay": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0,
+    "layer checks": null,
+    "ideal loss curve": 0
+   },
+   "raised_by": {
+    "loss checks": [
+     "Loss"
+    ],
+    "gradient check": [
+     "Gradient norm"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0.5,
+    "loss checks": 0.4875,
+    "gradient check": 0.55,
+    "layer checks": 0.9875
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "random_labels",
+   "seed": 0,
+   "test_accuracy": 0.1008,
+   "twin_accuracy": 0.9824,
+   "delay": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0,
+    "layer checks": 15,
+    "ideal loss curve": 0
+   },
+   "raised_by": {
+    "loss checks": [
+     "Loss trend"
+    ],
+    "gradient check": [
+     "Gradient norm"
+    ],
+    "layer checks": [
+     "Inactive units"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0.275,
+    "loss checks": 0.4125,
+    "gradient check": 0.025,
+    "layer checks": 0.9625
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "random_labels",
+   "seed": 1,
+   "test_accuracy": 0.1008,
+   "twin_accuracy": 0.9824,
+   "delay": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0,
+    "layer checks": 10,
+    "ideal loss curve": 0
+   },
+   "raised_by": {
+    "loss checks": [
+     "Loss trend"
+    ],
+    "gradient check": [
+     "Gradient norm"
+    ],
+    "layer checks": [
+     "Inactive units"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0.275,
+    "loss checks": 0.425,
+    "gradient check": 0.0125,
+    "layer checks": 0.5
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "random_labels",
+   "seed": 2,
+   "test_accuracy": 0.1058,
+   "twin_accuracy": 0.9849,
+   "delay": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0,
+    "layer checks": 15,
+    "ideal loss curve": 0
+   },
+   "raised_by": {
+    "loss checks": [
+     "Loss trend"
+    ],
+    "gradient check": [
+     "Gradient norm"
+    ],
+    "layer checks": [
+     "Inactive units"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0.275,
+    "loss checks": 0.425,
+    "gradient check": 0.05,
+    "layer checks": 0.9625
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "random_labels",
+   "seed": 3,
+   "test_accuracy": 0.1008,
+   "twin_accuracy": 0.9849,
+   "delay": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0,
+    "layer checks": 10,
+    "ideal loss curve": 0
+   },
+   "raised_by": {
+    "loss checks": [
+     "Loss trend"
+    ],
+    "gradient check": [
+     "Gradient norm"
+    ],
+    "layer checks": [
+     "Inactive units"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0.275,
+    "loss checks": 0.4375,
+    "gradient check": 0.0375,
+    "layer checks": 0.8
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "random_labels",
+   "seed": 4,
+   "test_accuracy": 0.1008,
+   "twin_accuracy": 0.9874,
+   "delay": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0,
+    "layer checks": 10,
+    "ideal loss curve": 0
+   },
+   "raised_by": {
+    "loss checks": [
+     "Loss trend"
+    ],
+    "gradient check": [
+     "Gradient norm"
+    ],
+    "layer checks": [
+     "Inactive units"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0.275,
+    "loss checks": 0.4375,
+    "gradient check": 0.0375,
+    "layer checks": 0.975
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "random_labels",
+   "seed": 5,
+   "test_accuracy": 0.1159,
+   "twin_accuracy": 0.9874,
+   "delay": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0,
+    "layer checks": 10,
+    "ideal loss curve": 0
+   },
+   "raised_by": {
+    "loss checks": [
+     "Loss trend"
+    ],
+    "gradient check": [
+     "Gradient norm"
+    ],
+    "layer checks": [
+     "Inactive units"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0.2875,
+    "loss checks": 0.425,
+    "gradient check": 0.0125,
+    "layer checks": 0.4875
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "random_labels",
+   "seed": 6,
+   "test_accuracy": 0.1033,
+   "twin_accuracy": 0.9874,
+   "delay": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0,
+    "layer checks": 10,
+    "ideal loss curve": 0
+   },
+   "raised_by": {
+    "loss checks": [
+     "Loss trend"
+    ],
+    "gradient check": [
+     "Gradient norm"
+    ],
+    "layer checks": [
+     "Inactive units"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0.275,
+    "loss checks": 0.4375,
+    "gradient check": 0.05,
+    "layer checks": 0.5625
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "random_labels",
+   "seed": 7,
+   "test_accuracy": 0.1033,
+   "twin_accuracy": 0.9849,
+   "delay": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0,
+    "layer checks": 15,
+    "ideal loss curve": 0
+   },
+   "raised_by": {
+    "loss checks": [
+     "Loss trend"
+    ],
+    "gradient check": [
+     "Gradient norm"
+    ],
+    "layer checks": [
+     "Inactive units"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0.275,
+    "loss checks": 0.425,
+    "gradient check": 0.05,
+    "layer checks": 0.9625
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "random_labels",
+   "seed": 8,
+   "test_accuracy": 0.1058,
+   "twin_accuracy": 0.9824,
+   "delay": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0,
+    "layer checks": 10,
+    "ideal loss curve": 0
+   },
+   "raised_by": {
+    "loss checks": [
+     "Loss trend"
+    ],
+    "gradient check": [
+     "Gradient norm"
+    ],
+    "layer checks": [
+     "Inactive units"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0.275,
+    "loss checks": 0.425,
+    "gradient check": 0.0375,
+    "layer checks": 0.825
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "random_labels",
+   "seed": 9,
+   "test_accuracy": 0.1058,
+   "twin_accuracy": 0.9824,
+   "delay": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0,
+    "layer checks": 10,
+    "ideal loss curve": 0
+   },
+   "raised_by": {
+    "loss checks": [
+     "Loss trend"
+    ],
+    "gradient check": [
+     "Gradient norm"
+    ],
+    "layer checks": [
+     "Inactive units"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0.275,
+    "loss checks": 0.4375,
+    "gradient check": 0.0625,
+    "layer checks": 0.975
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "vanishing",
+   "seed": 0,
+   "test_accuracy": 0.0781,
+   "twin_accuracy": 0.9824,
+   "delay": {
+    "loss rule": 320,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": 20,
+    "ideal loss curve": 25
+   },
+   "raised_by": {
+    "layer checks": [
+     "Gradient flow"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0.0375,
+    "loss checks": 0,
+    "gradient check": 0,
+    "layer checks": 0.95
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "vanishing",
+   "seed": 1,
+   "test_accuracy": 0.1033,
+   "twin_accuracy": 0.9824,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": 20,
+    "ideal loss curve": 20
+   },
+   "raised_by": {
+    "layer checks": [
+     "Gradient flow"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0,
+    "layer checks": 0.95
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "vanishing",
+   "seed": 2,
+   "test_accuracy": 0.0781,
+   "twin_accuracy": 0.9849,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": 20,
+    "ideal loss curve": 20
+   },
+   "raised_by": {
+    "layer checks": [
+     "Gradient flow"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0,
+    "layer checks": 0.95
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "vanishing",
+   "seed": 3,
+   "test_accuracy": 0.0856,
+   "twin_accuracy": 0.9849,
+   "delay": {
+    "loss rule": 390,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": 20,
+    "ideal loss curve": 20
+   },
+   "raised_by": {
+    "layer checks": [
+     "Gradient flow"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0.0125,
+    "loss checks": 0,
+    "gradient check": 0,
+    "layer checks": 0.95
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "vanishing",
+   "seed": 4,
+   "test_accuracy": 0.0856,
+   "twin_accuracy": 0.9874,
+   "delay": {
+    "loss rule": 345,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": 20,
+    "ideal loss curve": 20
+   },
+   "raised_by": {
+    "layer checks": [
+     "Gradient flow"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0.0125,
+    "loss checks": 0,
+    "gradient check": 0,
+    "layer checks": 0.95
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "vanishing",
+   "seed": 5,
+   "test_accuracy": 0.0856,
+   "twin_accuracy": 0.9874,
+   "delay": {
+    "loss rule": 240,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": 20,
+    "ideal loss curve": 20
+   },
+   "raised_by": {
+    "layer checks": [
+     "Gradient flow"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0.0625,
+    "loss checks": 0,
+    "gradient check": 0,
+    "layer checks": 0.95
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "vanishing",
+   "seed": 6,
+   "test_accuracy": 0.1008,
+   "twin_accuracy": 0.9874,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": 20,
+    "ideal loss curve": 20
+   },
+   "raised_by": {
+    "layer checks": [
+     "Gradient flow"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0,
+    "layer checks": 0.95
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "vanishing",
+   "seed": 7,
+   "test_accuracy": 0.0856,
+   "twin_accuracy": 0.9849,
+   "delay": {
+    "loss rule": 210,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": 20,
+    "ideal loss curve": 25
+   },
+   "raised_by": {
+    "layer checks": [
+     "Gradient flow"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0.05,
+    "loss checks": 0,
+    "gradient check": 0,
+    "layer checks": 0.95
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "vanishing",
+   "seed": 8,
+   "test_accuracy": 0.0856,
+   "twin_accuracy": 0.9824,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": 20,
+    "ideal loss curve": 20
+   },
+   "raised_by": {
+    "layer checks": [
+     "Gradient flow"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0,
+    "layer checks": 0.95
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "vanishing",
+   "seed": 9,
+   "test_accuracy": 0.1033,
+   "twin_accuracy": 0.9824,
+   "delay": {
+    "loss rule": 350,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": 20,
+    "ideal loss curve": 20
+   },
+   "raised_by": {
+    "layer checks": [
+     "Gradient flow"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0.025,
+    "loss checks": 0,
+    "gradient check": 0,
+    "layer checks": 0.95
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "constant",
+   "seed": 0,
+   "test_accuracy": 0.9723,
+   "twin_accuracy": 0.9723,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": null
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.05,
+    "layer checks": 0
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "constant",
+   "seed": 1,
+   "test_accuracy": 0.9597,
+   "twin_accuracy": 0.9597,
+   "delay": {
+    "loss rule": null,
+    "loss checks": 195,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": null
+   },
+   "raised_by": {
+    "loss checks": [
+     "Loss trend"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0.0125,
+    "gradient check": 0.0625,
+    "layer checks": 0
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "constant",
+   "seed": 2,
+   "test_accuracy": 0.9395,
+   "twin_accuracy": 0.9395,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": null
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.0625,
+    "layer checks": 0.025
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "constant",
+   "seed": 3,
+   "test_accuracy": 0.9622,
+   "twin_accuracy": 0.9622,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": null
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.0375,
+    "layer checks": 0
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "constant",
+   "seed": 4,
+   "test_accuracy": 0.9723,
+   "twin_accuracy": 0.9723,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": null
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.0625,
+    "layer checks": 0
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "constant",
+   "seed": 5,
+   "test_accuracy": 0.9798,
+   "twin_accuracy": 0.9798,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": null
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.0875,
+    "layer checks": 0
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "constant",
+   "seed": 6,
+   "test_accuracy": 0.9824,
+   "twin_accuracy": 0.9824,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": null
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.0375,
+    "layer checks": 0
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "constant",
+   "seed": 7,
+   "test_accuracy": 0.9773,
+   "twin_accuracy": 0.9773,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": null
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.0625,
+    "layer checks": 0
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "constant",
+   "seed": 8,
+   "test_accuracy": 0.9723,
+   "twin_accuracy": 0.9723,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": null
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.075,
+    "layer checks": 0
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "constant",
+   "seed": 9,
+   "test_accuracy": 0.9673,
+   "twin_accuracy": 0.9673,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": null
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.075,
+    "layer checks": 0
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "constant",
+   "seed": 10,
+   "test_accuracy": 0.9698,
+   "twin_accuracy": 0.9698,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": null
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.0375,
+    "layer checks": 0
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "constant",
+   "seed": 11,
+   "test_accuracy": 0.9698,
+   "twin_accuracy": 0.9698,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": null
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.05,
+    "layer checks": 0
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "constant",
+   "seed": 12,
+   "test_accuracy": 0.9748,
+   "twin_accuracy": 0.9748,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": null
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.0375,
+    "layer checks": 0
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "constant",
+   "seed": 13,
+   "test_accuracy": 0.9496,
+   "twin_accuracy": 0.9496,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": null
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.0625,
+    "layer checks": 0
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "constant",
+   "seed": 14,
+   "test_accuracy": 0.9698,
+   "twin_accuracy": 0.9698,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": null
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.0625,
+    "layer checks": 0
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "constant",
+   "seed": 15,
+   "test_accuracy": 0.9723,
+   "twin_accuracy": 0.9723,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": null
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.0625,
+    "layer checks": 0
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "constant",
+   "seed": 16,
+   "test_accuracy": 0.9748,
+   "twin_accuracy": 0.9748,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": null
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.0875,
+    "layer checks": 0
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "constant",
+   "seed": 17,
+   "test_accuracy": 0.9647,
+   "twin_accuracy": 0.9647,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": null
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.0875,
+    "layer checks": 0
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "constant",
+   "seed": 18,
+   "test_accuracy": 0.9824,
+   "twin_accuracy": 0.9824,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": null
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.0625,
+    "layer checks": 0
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "constant",
+   "seed": 19,
+   "test_accuracy": 0.9748,
+   "twin_accuracy": 0.9748,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": null
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.05,
+    "layer checks": 0
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "lr_drop",
+   "seed": 0,
+   "test_accuracy": 0.9698,
+   "twin_accuracy": 0.9723,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": null
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.05,
+    "layer checks": 0
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "lr_drop",
+   "seed": 1,
+   "test_accuracy": 0.9673,
+   "twin_accuracy": 0.9597,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": null
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.0625,
+    "layer checks": 0
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "lr_drop",
+   "seed": 2,
+   "test_accuracy": 0.9647,
+   "twin_accuracy": 0.9395,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": null
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.0625,
+    "layer checks": 0.025
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "lr_drop",
+   "seed": 3,
+   "test_accuracy": 0.9698,
+   "twin_accuracy": 0.9622,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": 5
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.0375,
+    "layer checks": 0
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "lr_drop",
+   "seed": 4,
+   "test_accuracy": 0.9698,
+   "twin_accuracy": 0.9723,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": null
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.0625,
+    "layer checks": 0
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "lr_drop",
+   "seed": 5,
+   "test_accuracy": 0.9824,
+   "twin_accuracy": 0.9798,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": null
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.0875,
+    "layer checks": 0
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "lr_drop",
+   "seed": 6,
+   "test_accuracy": 0.9723,
+   "twin_accuracy": 0.9824,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": null
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.0375,
+    "layer checks": 0
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "lr_drop",
+   "seed": 7,
+   "test_accuracy": 0.9673,
+   "twin_accuracy": 0.9773,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": null
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.0625,
+    "layer checks": 0
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "lr_drop",
+   "seed": 8,
+   "test_accuracy": 0.9673,
+   "twin_accuracy": 0.9723,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": null
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.075,
+    "layer checks": 0
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "lr_drop",
+   "seed": 9,
+   "test_accuracy": 0.9647,
+   "twin_accuracy": 0.9673,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": null
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.075,
+    "layer checks": 0
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "lr_drop",
+   "seed": 10,
+   "test_accuracy": 0.9647,
+   "twin_accuracy": 0.9698,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": null
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.0375,
+    "layer checks": 0
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "lr_drop",
+   "seed": 11,
+   "test_accuracy": 0.9647,
+   "twin_accuracy": 0.9698,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": null
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.05,
+    "layer checks": 0
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "lr_drop",
+   "seed": 12,
+   "test_accuracy": 0.9748,
+   "twin_accuracy": 0.9748,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": null
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.0375,
+    "layer checks": 0
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "lr_drop",
+   "seed": 13,
+   "test_accuracy": 0.9673,
+   "twin_accuracy": 0.9496,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": null
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.0625,
+    "layer checks": 0
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "lr_drop",
+   "seed": 14,
+   "test_accuracy": 0.9647,
+   "twin_accuracy": 0.9698,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": null
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.0625,
+    "layer checks": 0
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "lr_drop",
+   "seed": 15,
+   "test_accuracy": 0.9698,
+   "twin_accuracy": 0.9723,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": null
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.0625,
+    "layer checks": 0
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "lr_drop",
+   "seed": 16,
+   "test_accuracy": 0.9698,
+   "twin_accuracy": 0.9748,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": null
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.0875,
+    "layer checks": 0
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "lr_drop",
+   "seed": 17,
+   "test_accuracy": 0.9773,
+   "twin_accuracy": 0.9647,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": null
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.0875,
+    "layer checks": 0
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "lr_drop",
+   "seed": 18,
+   "test_accuracy": 0.9723,
+   "twin_accuracy": 0.9824,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": 185
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.0625,
+    "layer checks": 0
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "lr_drop",
+   "seed": 19,
+   "test_accuracy": 0.9647,
+   "twin_accuracy": 0.9748,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": 180
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.05,
+    "layer checks": 0
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "dropout",
+   "seed": 0,
+   "test_accuracy": 0.9748,
+   "twin_accuracy": 0.9723,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": 0
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.0375,
+    "layer checks": 0
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "dropout",
+   "seed": 1,
+   "test_accuracy": 0.9597,
+   "twin_accuracy": 0.9597,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": 5
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.05,
+    "layer checks": 0
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "dropout",
+   "seed": 2,
+   "test_accuracy": 0.9723,
+   "twin_accuracy": 0.9395,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": 0
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.05,
+    "layer checks": 0
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "dropout",
+   "seed": 3,
+   "test_accuracy": 0.9547,
+   "twin_accuracy": 0.9622,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": 20
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.025,
+    "layer checks": 0
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "dropout",
+   "seed": 4,
+   "test_accuracy": 0.9723,
+   "twin_accuracy": 0.9723,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": 0
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.05,
+    "layer checks": 0
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "dropout",
+   "seed": 5,
+   "test_accuracy": 0.9597,
+   "twin_accuracy": 0.9798,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": 0
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.0375,
+    "layer checks": 0
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "dropout",
+   "seed": 6,
+   "test_accuracy": 0.9773,
+   "twin_accuracy": 0.9824,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": 0
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.0125,
+    "layer checks": 0
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "dropout",
+   "seed": 7,
+   "test_accuracy": 0.9723,
+   "twin_accuracy": 0.9773,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": 0
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.0625,
+    "layer checks": 0
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "dropout",
+   "seed": 8,
+   "test_accuracy": 0.9597,
+   "twin_accuracy": 0.9723,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": 0
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.05,
+    "layer checks": 0
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "dropout",
+   "seed": 9,
+   "test_accuracy": 0.9723,
+   "twin_accuracy": 0.9673,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": 0
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.0125,
+    "layer checks": 0
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "dropout",
+   "seed": 10,
+   "test_accuracy": 0.9521,
+   "twin_accuracy": 0.9698,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": 0
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.0375,
+    "layer checks": 0
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "dropout",
+   "seed": 11,
+   "test_accuracy": 0.9748,
+   "twin_accuracy": 0.9698,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": 20
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.0375,
+    "layer checks": 0
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "dropout",
+   "seed": 12,
+   "test_accuracy": 0.9748,
+   "twin_accuracy": 0.9748,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": 0
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.0375,
+    "layer checks": 0
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "dropout",
+   "seed": 13,
+   "test_accuracy": 0.9748,
+   "twin_accuracy": 0.9496,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": 0
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.0375,
+    "layer checks": 0
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "dropout",
+   "seed": 14,
+   "test_accuracy": 0.9547,
+   "twin_accuracy": 0.9698,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": 0
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.0375,
+    "layer checks": 0
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "dropout",
+   "seed": 15,
+   "test_accuracy": 0.9647,
+   "twin_accuracy": 0.9723,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": 0
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.05,
+    "layer checks": 0
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "dropout",
+   "seed": 16,
+   "test_accuracy": 0.9723,
+   "twin_accuracy": 0.9748,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": 0
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.0375,
+    "layer checks": 0
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "dropout",
+   "seed": 17,
+   "test_accuracy": 0.9673,
+   "twin_accuracy": 0.9647,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": 0
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.025,
+    "layer checks": 0
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "dropout",
+   "seed": 18,
+   "test_accuracy": 0.9723,
+   "twin_accuracy": 0.9824,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": 0
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.0375,
+    "layer checks": 0
+   }
+  },
+  {
+   "model": "mlp",
+   "case": "dropout",
+   "seed": 19,
+   "test_accuracy": 0.9798,
+   "twin_accuracy": 0.9748,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": 15
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.0375,
+    "layer checks": 0
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "constant",
+   "seed": 0,
+   "test_accuracy": 0.9824,
+   "twin_accuracy": 0.9824,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": null
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.0125,
+    "layer checks": 0.9875
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "constant",
+   "seed": 1,
+   "test_accuracy": 0.9824,
+   "twin_accuracy": 0.9824,
+   "delay": {
+    "loss rule": 145,
+    "loss checks": 185,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": null
+   },
+   "raised_by": {
+    "loss checks": [
+     "Loss trend"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0.1,
+    "loss checks": 0.0375,
+    "gradient check": 0,
+    "layer checks": 0.025
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "constant",
+   "seed": 2,
+   "test_accuracy": 0.9849,
+   "twin_accuracy": 0.9849,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": null
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.0375,
+    "layer checks": 0.9875
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "constant",
+   "seed": 3,
+   "test_accuracy": 0.9849,
+   "twin_accuracy": 0.9849,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": 180,
+    "ideal loss curve": null
+   },
+   "raised_by": {
+    "layer checks": [
+     "Inactive units"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.025,
+    "layer checks": 0.8
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "constant",
+   "seed": 4,
+   "test_accuracy": 0.9874,
+   "twin_accuracy": 0.9874,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": null
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.025,
+    "layer checks": 0.9875
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "constant",
+   "seed": 5,
+   "test_accuracy": 0.9874,
+   "twin_accuracy": 0.9874,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": null
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0,
+    "layer checks": 0.0125
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "constant",
+   "seed": 6,
+   "test_accuracy": 0.9874,
+   "twin_accuracy": 0.9874,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": null
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.0375,
+    "layer checks": 0.0875
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "constant",
+   "seed": 7,
+   "test_accuracy": 0.9849,
+   "twin_accuracy": 0.9849,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": null
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.0375,
+    "layer checks": 0.9875
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "constant",
+   "seed": 8,
+   "test_accuracy": 0.9824,
+   "twin_accuracy": 0.9824,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": null
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.025,
+    "layer checks": 0.35
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "constant",
+   "seed": 9,
+   "test_accuracy": 0.9824,
+   "twin_accuracy": 0.9824,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": null
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.05,
+    "layer checks": 0.9875
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "constant",
+   "seed": 10,
+   "test_accuracy": 0.9723,
+   "twin_accuracy": 0.9723,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": null
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.0375,
+    "layer checks": 0.9875
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "constant",
+   "seed": 11,
+   "test_accuracy": 0.9798,
+   "twin_accuracy": 0.9798,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": null
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.0375,
+    "layer checks": 0.9875
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "constant",
+   "seed": 12,
+   "test_accuracy": 0.9874,
+   "twin_accuracy": 0.9874,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": null
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.0375,
+    "layer checks": 0.9875
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "constant",
+   "seed": 13,
+   "test_accuracy": 0.9849,
+   "twin_accuracy": 0.9849,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": null
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.0375,
+    "layer checks": 0.9875
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "constant",
+   "seed": 14,
+   "test_accuracy": 0.9849,
+   "twin_accuracy": 0.9849,
+   "delay": {
+    "loss rule": 180,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": null
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0.0125,
+    "loss checks": 0,
+    "gradient check": 0.0375,
+    "layer checks": 0.0375
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "constant",
+   "seed": 15,
+   "test_accuracy": 0.9874,
+   "twin_accuracy": 0.9874,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": null
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.0375,
+    "layer checks": 0.0125
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "constant",
+   "seed": 16,
+   "test_accuracy": 0.9849,
+   "twin_accuracy": 0.9849,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": null
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.0375,
+    "layer checks": 0.9875
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "constant",
+   "seed": 17,
+   "test_accuracy": 0.9849,
+   "twin_accuracy": 0.9849,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": null
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.025,
+    "layer checks": 0.9875
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "constant",
+   "seed": 18,
+   "test_accuracy": 0.9849,
+   "twin_accuracy": 0.9849,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": null
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0,
+    "layer checks": 0.9625
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "constant",
+   "seed": 19,
+   "test_accuracy": 0.9849,
+   "twin_accuracy": 0.9849,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": null
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.025,
+    "layer checks": 0.9875
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "lr_drop",
+   "seed": 0,
+   "test_accuracy": 0.9798,
+   "twin_accuracy": 0.9824,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": null
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.0125,
+    "layer checks": 0.9875
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "lr_drop",
+   "seed": 1,
+   "test_accuracy": 0.9798,
+   "twin_accuracy": 0.9824,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": null
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0,
+    "layer checks": 0.025
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "lr_drop",
+   "seed": 2,
+   "test_accuracy": 0.9798,
+   "twin_accuracy": 0.9849,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": null
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.0375,
+    "layer checks": 0.9875
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "lr_drop",
+   "seed": 3,
+   "test_accuracy": 0.9798,
+   "twin_accuracy": 0.9849,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": null
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.025,
+    "layer checks": 0.8125
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "lr_drop",
+   "seed": 4,
+   "test_accuracy": 0.9773,
+   "twin_accuracy": 0.9874,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": null
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.025,
+    "layer checks": 0.9875
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "lr_drop",
+   "seed": 5,
+   "test_accuracy": 0.9824,
+   "twin_accuracy": 0.9874,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": null
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0,
+    "layer checks": 0.0125
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "lr_drop",
+   "seed": 6,
+   "test_accuracy": 0.9773,
+   "twin_accuracy": 0.9874,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": null
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.0375,
+    "layer checks": 0.0875
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "lr_drop",
+   "seed": 7,
+   "test_accuracy": 0.9748,
+   "twin_accuracy": 0.9849,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": null
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.0375,
+    "layer checks": 0.9875
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "lr_drop",
+   "seed": 8,
+   "test_accuracy": 0.9773,
+   "twin_accuracy": 0.9824,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": null
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.025,
+    "layer checks": 0.35
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "lr_drop",
+   "seed": 9,
+   "test_accuracy": 0.9773,
+   "twin_accuracy": 0.9824,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": null
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.05,
+    "layer checks": 0.9875
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "lr_drop",
+   "seed": 10,
+   "test_accuracy": 0.9849,
+   "twin_accuracy": 0.9723,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": null
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.0375,
+    "layer checks": 0.9875
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "lr_drop",
+   "seed": 11,
+   "test_accuracy": 0.9773,
+   "twin_accuracy": 0.9798,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": null
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.0375,
+    "layer checks": 0.9875
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "lr_drop",
+   "seed": 12,
+   "test_accuracy": 0.9748,
+   "twin_accuracy": 0.9874,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": null
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.0375,
+    "layer checks": 0.9875
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "lr_drop",
+   "seed": 13,
+   "test_accuracy": 0.9798,
+   "twin_accuracy": 0.9849,
+   "delay": {
+    "loss rule": 180,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": null
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0.0125,
+    "loss checks": 0,
+    "gradient check": 0.0375,
+    "layer checks": 0.9875
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "lr_drop",
+   "seed": 14,
+   "test_accuracy": 0.9824,
+   "twin_accuracy": 0.9849,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": null
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.0375,
+    "layer checks": 0.0375
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "lr_drop",
+   "seed": 15,
+   "test_accuracy": 0.9849,
+   "twin_accuracy": 0.9874,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": null
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.0375,
+    "layer checks": 0.0125
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "lr_drop",
+   "seed": 16,
+   "test_accuracy": 0.9824,
+   "twin_accuracy": 0.9849,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": null
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.0375,
+    "layer checks": 0.9875
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "lr_drop",
+   "seed": 17,
+   "test_accuracy": 0.9798,
+   "twin_accuracy": 0.9849,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": null
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.025,
+    "layer checks": 0.9875
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "lr_drop",
+   "seed": 18,
+   "test_accuracy": 0.9798,
+   "twin_accuracy": 0.9849,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": null
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0,
+    "layer checks": 0.9625
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "lr_drop",
+   "seed": 19,
+   "test_accuracy": 0.9824,
+   "twin_accuracy": 0.9849,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": null
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.025,
+    "layer checks": 0.9875
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "dropout",
+   "seed": 0,
+   "test_accuracy": 0.9798,
+   "twin_accuracy": 0.9824,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": 25
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.0125,
+    "layer checks": 0.9875
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "dropout",
+   "seed": 1,
+   "test_accuracy": 0.9798,
+   "twin_accuracy": 0.9824,
+   "delay": {
+    "loss rule": 150,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": null
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0.0375,
+    "loss checks": 0,
+    "gradient check": 0,
+    "layer checks": 0
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "dropout",
+   "seed": 2,
+   "test_accuracy": 0.9849,
+   "twin_accuracy": 0.9849,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": null
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.025,
+    "layer checks": 0.125
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "dropout",
+   "seed": 3,
+   "test_accuracy": 0.9899,
+   "twin_accuracy": 0.9849,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": null
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0,
+    "layer checks": 0.9875
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "dropout",
+   "seed": 4,
+   "test_accuracy": 0.9899,
+   "twin_accuracy": 0.9874,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": null
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.025,
+    "layer checks": 0.9875
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "dropout",
+   "seed": 5,
+   "test_accuracy": 0.9849,
+   "twin_accuracy": 0.9874,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": null
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0,
+    "layer checks": 0.125
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "dropout",
+   "seed": 6,
+   "test_accuracy": 0.9874,
+   "twin_accuracy": 0.9874,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": null
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.0125,
+    "layer checks": 0.0625
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "dropout",
+   "seed": 7,
+   "test_accuracy": 0.9824,
+   "twin_accuracy": 0.9849,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": 20
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.025,
+    "layer checks": 0.9875
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "dropout",
+   "seed": 8,
+   "test_accuracy": 0.9773,
+   "twin_accuracy": 0.9824,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": null
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.0125,
+    "layer checks": 0
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "dropout",
+   "seed": 9,
+   "test_accuracy": 0.9798,
+   "twin_accuracy": 0.9824,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": 80
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.0375,
+    "layer checks": 0.9875
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "dropout",
+   "seed": 10,
+   "test_accuracy": 0.9874,
+   "twin_accuracy": 0.9723,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": null
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.025,
+    "layer checks": 0.9875
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "dropout",
+   "seed": 11,
+   "test_accuracy": 0.9798,
+   "twin_accuracy": 0.9798,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": null
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.0375,
+    "layer checks": 0.9875
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "dropout",
+   "seed": 12,
+   "test_accuracy": 0.9899,
+   "twin_accuracy": 0.9874,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": null
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.025,
+    "layer checks": 0.9875
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "dropout",
+   "seed": 13,
+   "test_accuracy": 0.9849,
+   "twin_accuracy": 0.9849,
+   "delay": {
+    "loss rule": 180,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": 95,
+    "ideal loss curve": null
+   },
+   "raised_by": {
+    "layer checks": [
+     "Inactive units"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0.025,
+    "loss checks": 0,
+    "gradient check": 0.025,
+    "layer checks": 0.9125
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "dropout",
+   "seed": 14,
+   "test_accuracy": 0.9849,
+   "twin_accuracy": 0.9849,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": 35,
+    "ideal loss curve": null
+   },
+   "raised_by": {
+    "layer checks": [
+     "Inactive units"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.0375,
+    "layer checks": 0.6
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "dropout",
+   "seed": 15,
+   "test_accuracy": 0.9824,
+   "twin_accuracy": 0.9874,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": 50
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.025,
+    "layer checks": 0.0375
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "dropout",
+   "seed": 16,
+   "test_accuracy": 0.9874,
+   "twin_accuracy": 0.9849,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": 10
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.0125,
+    "layer checks": 0.9875
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "dropout",
+   "seed": 17,
+   "test_accuracy": 0.9874,
+   "twin_accuracy": 0.9849,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": 90
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.025,
+    "layer checks": 0.9875
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "dropout",
+   "seed": 18,
+   "test_accuracy": 0.9849,
+   "twin_accuracy": 0.9849,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": 95,
+    "ideal loss curve": null
+   },
+   "raised_by": {
+    "layer checks": [
+     "Inactive units"
+    ]
+   },
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.0125,
+    "layer checks": 0.95
+   }
+  },
+  {
+   "model": "cnn",
+   "case": "dropout",
+   "seed": 19,
+   "test_accuracy": 0.9924,
+   "twin_accuracy": 0.9849,
+   "delay": {
+    "loss rule": null,
+    "loss checks": null,
+    "gradient check": null,
+    "layer checks": null,
+    "ideal loss curve": null
+   },
+   "raised_by": {},
+   "share_of_samples_raised": {
+    "loss rule": 0,
+    "loss checks": 0,
+    "gradient check": 0.0125,
+    "layer checks": 0.9875
+   }
+  }
+ ]
+}

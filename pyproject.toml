@@ -1,0 +1,56 @@
+[build-system]
+requires = ["setuptools>=77.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "neural-telemetry"
+version = "0.1.0"
+description = "Watch a neural network learn, layer by layer, in a local page. No runtime dependencies."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Le Nguyen Gia Hung" }]
+keywords = ["neural-network", "training", "monitoring", "visualization", "pytorch", "debugging"]
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+]
+
+bench = [
+    "torch>=2.2",
+    "tensorboard>=2.16",
+    "scikit-learn>=1.4",
+]
+
+[project.urls]
+Source = "https://github.com/hei1sme/neural-telemetry"
+
+[project.scripts]
+neural-telemetry = "neural_telemetry.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+neural_telemetry = ["static/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.ruff.lint.per-file-ignores]
+"benchmarks/make_report.py" = ["E501"] # long table rows
