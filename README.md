@@ -2,6 +2,10 @@
 
 # neural-telemetry
 
+[![Tests](https://github.com/hei1sme/neural-telemetry/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/hei1sme/neural-telemetry/actions/workflows/ci.yml)
+![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-214CE8)
+[![Code license: MIT](https://img.shields.io/badge/code-MIT-214CE8)](LICENSE)
+
 **Your loss curve looks fine. Is every layer still learning?**
 
 neural-telemetry shows a neural network while it trains: the loss next to every layer's gradient, weights and
